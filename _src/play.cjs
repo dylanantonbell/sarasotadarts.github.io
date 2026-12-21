@@ -99,7 +99,10 @@ function filterButtons(options,label) {
 function venueRow(p) {
   const tags=['steel','soft'].filter(t=>p[t]);
   if(tags.length===2)tags.push('both');
-  return `<article id="${p.id}" class="venue-row" data-types="${tags.join(' ')}" data-steel="${p.steel||0}" data-soft="${p.soft||0}" data-city="${p.city}" data-draw="${!!p.draw}" data-search="${esc([p.name,address(p),p.aliases,p.note,p.phone].filter(Boolean).join(' '))}">
+  const search=[p.name,address(p),p.aliases,p.note,p.phone];
+  const drawLabel=p.draw && `${p.draw.frequency.includes('Friday')?'Friday':'Saturday'} ${p.draw.type}-tip draw`;
+  if(p.draw)search.push('blind draws',p.draw.frequency,p.draw.detail);
+  return `<article id="${p.id}" class="venue-row" data-types="${tags.join(' ')}" data-steel="${p.steel||0}" data-soft="${p.soft||0}" data-city="${p.city}" data-draw="${p.draw?.type||''}" data-search="${esc(search.filter(Boolean).join(' '))}">
     <div class="venue-info">
       ${venueImage(p)}
       <div>
@@ -109,7 +112,7 @@ function venueRow(p) {
     </div>
     <div class="equipment">
       ${boardList(p)}
-      ${p.draw?`<a class="draw-link" aria-label="${esc(p.name)} blind draw" href="blinddraws.html#${p.id}">${icon('calendar')}${p.draw.frequency.includes('Friday')?'Friday':'Saturday'} blind draw ${icon('chevron')}</a>`:''}
+      ${p.draw?`<a class="draw-link" aria-label="${drawLabel} at ${esc(p.name)}" href="blinddraws.html#${p.id}">${icon('calendar')}${drawLabel} ${icon('chevron')}</a>`:''}
       ${p.note?`<p class="note">${esc(p.note)}</p>`:''}
     </div>
     <div class="row-actions">${directions(p,'btn pale')}${phone(p)}</div>
@@ -120,7 +123,7 @@ function directory() {
   return `${intro('Where to play','Search by board type, address or neighborhood. Open a venue’s photos to see the space before you go.', 'Venue directory',playerGuide())}
 <div class="wrap directory block">
   <form class="directory-tools" role="search" aria-label="Filter venues" hidden>
-    <div class="search-input">${icon('search')}<input type="search" aria-label="Search by venue, street, city or ZIP" name="q" placeholder="Search venues, streets or ZIP" autocomplete="off"></div>
+    <div class="search-input">${icon('search')}<input type="search" aria-label="Search by venue, street, city or ZIP" name="q" placeholder="Venue, street, city or ZIP" autocomplete="off"></div>
     <select name="city" aria-label="Filter by city"><option value="">All cities</option>${cities.map(c=>`<option>${c}</option>`).join('')}</select>
     ${filterButtons([['all','All boards'],['steel','Steel tip'],['soft','Soft tip'],['both','Both']],'Board type')}
     <label class="check-draw"><input type="checkbox" name="draw">Blind draws only</label>

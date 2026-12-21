@@ -141,7 +141,7 @@ function shell(key, title, desc, main) {
   <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${versioned('style.css')}">
-  ${key==='index'?'<noscript><style>[data-calendar] { display: none } [data-after-calendar][hidden] { display: block !important }</style></noscript>':''}
+  ${['index','leagues'].includes(key)?'<noscript><style>[data-calendar] { display: none } [data-after-calendar][hidden] { display: block !important }</style></noscript>':''}
   ${['index','leagues'].includes(key)?`<script src="${versioned('league-calendar.js')}" defer></script>`:''}
   <script src="${versioned('site.js')}" defer></script>
 </head>

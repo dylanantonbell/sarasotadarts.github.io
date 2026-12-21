@@ -141,6 +141,39 @@ function setupMenu() {
   });
 }
 
+function normalizeVenue(value) {
+  const abbreviations = {road:'rd',street:'st',avenue:'ave',drive:'dr',trail:'trl',boulevard:'blvd',parkway:'pkwy'};
+  return value.toLowerCase()
+    .replace(/\b(?:interstate|i)[\s-]*(\d+)\b/g,'i$1')
+    .replace(/\b(?:u\.?s\.?|us highway)[\s-]*(\d+)\b/g,'us$1')
+    .replace(/\b(?:eight|8)[\s-]*ball\b/g,'8ball').replace(/['’]/g,'')
+    .replace(/\b(road|street|avenue|drive|trail|boulevard|parkway)\b/g,word=>abbreviations[word])
+    .replace(/[^a-z0-9]+/g,' ').trim();
+}
+
+// A mixed venue can host a draw on just one of its board types.
+// "Both" describes the venue. The steel and soft choices follow the draw
+// when a player asks for draws or searches by draw night.
+function venueFilter(query,type,drawOnly) {
+  const words=normalizeVenue(query)
+    .replace(/\b(steel|soft) *tips?\b/g,'$1')
+    .replace(/\bbristle\b/g,'steel').replace(/\belectronic\b/g,'soft')
+    .replace(/\b(?:blind *)?draws?\b/g,'draw').replace(/\b(friday|saturday)s\b/g,'$1')
+    .split(' ').filter(word=>word&&!/^(?:darts?|(?:dart)?boards?|tips?|at|in|on|and)$/.test(word));
+  const draws=drawOnly || words.some(word=>['blind','draw','friday','saturday'].includes(word));
+  const matches=data=>{
+    if(draws && !data.draw)return false;
+    const boards=data.types.split(' ');
+    const offers=key=>draws && key!=='both'?data.draw===key:boards.includes(key);
+    if(type!=='all'&&!offers(type))return false;
+    const text=normalizeVenue(data.search || '').replaceAll(' ','');
+    return words.every(word=>['steel','soft','both'].includes(word)?offers(word):text.includes(word));
+  };
+  // Keep totals the same whether the player types a board type or taps it.
+  const requested=['steel','soft'].filter(key=>type===key || words.includes(key));
+  return {matches,summaryType:requested.length===1?requested[0]:'all'};
+}
+
 function setupFilters() {
   const controls = document.querySelector('.directory-tools, .event-filters');
   if (!controls) return;
@@ -153,26 +186,14 @@ function setupFilters() {
   const count = document.querySelector('.result-bar [role=status]');
   const empty = document.querySelector('.empty');
   const clear = document.querySelector('.result-bar [data-reset]');
-  const abbreviations = {road:'rd',street:'st',avenue:'ave',drive:'dr',trail:'trl',boulevard:'blvd',parkway:'pkwy'};
-  const normalize = value => value.toLowerCase()
-    .replace(/eight\s*ball/g,'8ball').replace(/['’]/g,'')
-    .replace(/\b(road|street|avenue|drive|trail|boulevard|parkway)\b/g,word=>abbreviations[word])
-    .replace(/[^a-z0-9]+/g,' ').trim();
-  const searchText = rows.map(row=>normalize(row.dataset.search || '').replaceAll(' ',''));
   let type = 'all';
   controls.hidden=false;
   function update(writeURL=true) {
-    const terms = normalize(query?.value || '').split(' ');
+    const {matches,summaryType} = venueFilter(query?.value || '',type,draw?.checked);
     let visible = 0, steel = 0, soft = 0;
     for (const button of types) button.setAttribute('aria-pressed',String(button.dataset.type===type));
-    for (const [index,row] of rows.entries()) {
-      const matchesType = type === 'all' || row.dataset.types.split(' ').includes(type);
-      const matchesPlace = !directory || (
-        terms.every(term=>searchText[index].includes(term)) &&
-        (!city.value || city.value === row.dataset.city) &&
-        (!draw.checked || row.dataset.draw === 'true')
-      );
-      row.hidden = !(matchesType && matchesPlace);
+    for (const row of rows) {
+      row.hidden = !matches(row.dataset) || !!(city?.value && city.value!==row.dataset.city);
       if(!row.hidden && directory) {
         visible++;
         steel+=Number(row.dataset.steel);
@@ -181,8 +202,8 @@ function setupFilters() {
     }
     if(directory) {
       const totals = [`${visible} ${visible===1?'venue':'venues'}`];
-      if(steel && type!=='soft')totals.push(`${steel} steel tip`);
-      if(soft && type!=='steel')totals.push(`${soft} soft tip`);
+      if(steel && summaryType!=='soft')totals.push(`${steel} steel tip`);
+      if(soft && summaryType!=='steel')totals.push(`${soft} soft tip`);
       count.textContent = totals.join(' · ');
       clear.hidden = !query.value && !city.value && !draw.checked && type === 'all';
       empty.hidden = visible>0;

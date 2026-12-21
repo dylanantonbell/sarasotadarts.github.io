@@ -77,14 +77,14 @@ const leagueCalendar=(()=>{
     const mixed=heading(events)==='League dates';
     return events.map(e=>{
       const p=book.venues.find(v=>v.id===e.venue);
-      const place=p?`<a href="bars.html#${esc(p.id)}">${esc(p.name)}</a> · ${esc(p.location)}`:esc(e.detail);
+      const place=p?`<p><a href="bars.html#${esc(p.id)}">${esc(p.name)}</a> · ${esc(p.location)}</p>`:'';
       const map=p?`<a class="text-link" href="${esc(p.map)}" aria-label="Directions to ${esc(p.name)}">${book.route}Directions</a>`:'';
       return `<article class="date-row" id="${e.id}" data-until="${day(e)}">
           <time class="month-day" datetime="${e.start}" aria-label="${format(e,{dateStyle:'full'})}">${format(e,{month:'short'})}<b>${format(e,{day:'numeric'})}</b></time>
           <div class="date-copy">
             <p class="frequency">${mixed?e.league+' · ':''}${format(e,{weekday:'long',month:'short',day:'numeric',year:'numeric'})} · ${e.usualTime?'Usual start ':''}<span>${time(e)}</span></p>
             <h3>${esc(e.title)}</h3>
-            ${place}
+            ${place}<p>${esc(e.detail)}</p>
           </div>
           <div class="date-actions">
             ${map}

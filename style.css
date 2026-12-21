@@ -372,6 +372,7 @@ body:has(#league-viewer[open]) { overflow: hidden }
 .month-day b { display: block; color: white; font: 800 2.05rem/1 var(--display); margin-top: 2px; letter-spacing: 0 }
 .date-copy { flex: auto; line-height: 1.4; font-size: .96rem }
 .date-copy h3 { margin: 5px 0; font-size: clamp(1.18rem,2vw,1.42rem) }
+.date-copy p+p { margin-top: 6px }
 .date-copy .frequency span { white-space: nowrap }
 .date-copy, .strip-events { overflow-wrap: anywhere }
 .date-actions { margin-left: auto; display: flex; align-items: center; flex: none; gap: 22px }

@@ -198,6 +198,8 @@ const book=JSON.parse(pages['leagues.html'].match(/<script type="application\/js
 const preview=dates.rows([summer],book);
 assert.ok(preview.includes('Summer &amp; fall &lt;teams&gt;'));
 assert.ok(preview.includes('bars.html#post-266'));
+assert.ok(preview.includes('See your captain.'),'Meeting notes should remain visible alongside a venue.');
+assert.ok(dates.rows([{...summer,detail:'Meet at <board 1> & sign in.'}],book).includes('Meet at &lt;board 1&gt; &amp; sign in.'));
 assert.ok(preview.includes('mdls-2027-july.ics'));
 assert.ok(dates.calendarFile(summer,book).includes('DTSTART:20270712T233000Z'));
 assert.throws(()=>dates.prepare([example,example],places));
@@ -222,7 +224,7 @@ for (const event of events) {
 }
 // Exercise the actual browser script across local midnights, tab suspension
 // and the spring clock change. The sample dates are independent of live events.
-function checkExpiry(){
+function checkInteractions(){
   let instant=Date.parse('2027-01-10T04:59:59.000Z'),pending;
   const rows=['2027-01-09','2027-01-12'].map(until=>({dataset:{until}}));
   const calendar={querySelectorAll:()=>rows},after={hidden:true};
@@ -244,6 +246,37 @@ function checkExpiry(){
     clearTimeout:()=>{pending=undefined}
   };
   runInNewContext(read('site.js'),zone);
+  // Check the actual row attributes used by the search box and the buttons.
+  const directory=pages['bars.html'];
+  const match=(...params)=>zone.venueFilter(...params).matches;
+  assert.equal(zone.venueFilter('soft tip blind draws','all',false).summaryType,'soft');
+  assert.equal(zone.venueFilter('','steel',true).summaryType,'steel');
+  assert.equal(zone.venueFilter('','both',true).summaryType,'all');
+  for(const venue of places){
+    const attrs=directory.split(`<article id="${venue.id}"`)[1].split('>')[0];
+    const row=Object.fromEntries(Array.from(attrs.matchAll(/data-([a-z]+)="([^"]*)"/g),m=>[m[1],m[2]]));
+    assert.equal(row.draw,venue.draw?.type||'');
+    assert.ok(match(venue.name,'all',false)(row),venue.name);
+    assert.equal(match('blind draws','all',false)(row),!!venue.draw,venue.name);
+    assert.equal(match('','both',false)(row),!!(venue.steel&&venue.soft),venue.name);
+    for(const type of ['steel','soft']){
+      assert.equal(match(type+' tip','all',false)(row),!!venue[type],venue.name);
+      assert.equal(match('',type,true)(row),venue.draw?.type===type,venue.name);
+      assert.equal(match(type+'-tip blind draw','all',false)(row),venue.draw?.type===type,venue.name);
+      if(venue.draw)assert.equal(match('',type,false)({types:venue.draw.type}),venue.draw.type===type);
+    }
+  }
+  const mixed={types:'steel soft both',draw:'soft',search:'Parkway blind draws Saturday'};
+  assert.ok(match('Saturday electronic boards','all',false)(mixed));
+  assert.ok(match('Pkwy','both',true)(mixed));
+  assert.ok(!match('Saturday steel','all',false)(mixed));
+  assert.ok(!match('Fridays','all',false)(mixed));
+  const nearHighway={types:'steel',search:'Interstate 75 US-41'};
+  const digitsInPhone={types:'soft',search:'House of darts 941-555-0075'};
+  for(const name of ['I-75','I75','Interstate 75','US-41','US 41','U.S. 41']){
+    assert.ok(match(name,'all',false)(nearHighway));
+    assert.ok(!match(name,'all',false)(digitsInPhone));
+  }
   assert.deepEqual(rows.map(e=>e.hidden),[false,false]);
   assert.equal(after.hidden,true);
   assert.ok(pending.delay>=1000 && pending.delay<2000);
@@ -265,7 +298,8 @@ function checkExpiry(){
   assert.equal(zone.showLeagueDates(new Date('2027-03-15T03:59:59Z')),true);
   assert.equal(zone.showLeagueDates(new Date('2027-03-15T04:00:00Z')),false);
 }
-checkExpiry();
+checkInteractions();
+console.log('Venue searches and board filters match each venue and draw.');
 console.log(`${events.length} calendar downloads, Sarasota date expiry, search data and site icons checked.`);
 const total=t=>places.reduce((n,p)=>n+(p[t]||0),0);
 console.log(`${places.length} venues, ${total('steel')} steel, ${total('soft')} soft, ${places.filter(p=>p.draw).length} draws, ${gallery.length} gallery entries.`);
