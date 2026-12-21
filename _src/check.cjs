@@ -14,6 +14,7 @@ const {stores}=require('./places.cjs');
 const {events,filename,dartConnect}=require('./tdls.cjs');
 const gallery = require('../gallery-data.json');
 const {album}=require('./photos.cjs');
+const {playerGuide}=require('./play.cjs');
 const read = file=>readFileSync(file,'utf8');
 const pages = Object.fromEntries([...Object.keys(links),'404'].map(name=>[name+'.html',read(name+'.html')]));
 const referenced = new Set(), outbound = new Set(), phoneNumbers = new Set(), maps = new Set();
@@ -130,6 +131,15 @@ for(const match of read('style.css').matchAll(/url\(['"]?([^'")]+)['"]?\)/g))che
 for(const match of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g))check(match[1],'sitemap.xml');
 assert.equal(read('CNAME').trim(),new URL(site).hostname);
 assert.ok(read('robots.txt').includes(site+'sitemap.xml'));
+const guide=playerGuide();
+for(const page of ['bars.html','blinddraws.html']){
+  assert.equal(pages[page].includes('href="docs/sarasota-darts-player-guide.pdf"'),!!guide);
+}
+assert.equal(playerGuide([...places,{id:'new-venue'}]),'','Do not advertise an outdated guide');
+if(!guide)console.warn('Player guide link is hidden until the PDF is refreshed to match the venue data.');
+for(const file of ['docs/sarasota-darts-venue-sign.pdf',...(guide?['docs/sarasota-darts-player-guide.pdf']:[])]){
+  assert.equal(readFileSync(file).toString('ascii',0,5),'%PDF-');
+}
 for(const p of [...places,...stores]){
   assert.ok(maps.has(address(p)),`Missing directions for ${p.name}`);
   assert.ok(phoneNumbers.has('+1'+p.phone.replaceAll('-','')),`Missing phone link for ${p.name}`);

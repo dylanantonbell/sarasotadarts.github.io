@@ -208,6 +208,7 @@ function contact() {
         <li><strong>Blind draw</strong> — Location, date or usual day, sign-up time, start time and entry fee.</li>
         <li><strong>Photo</strong> — Team or venue name, date, permission to share and photographer credit.</li>
       </ul>
+      <a class="text-link venue-sign" href="docs/sarasota-darts-venue-sign.pdf" download>${icon('download')}Printable venue sign (PDF)</a>
     </div>
   </section>
   ${association()}

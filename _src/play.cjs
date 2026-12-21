@@ -2,11 +2,24 @@ const {group,icon,esc,img,address,directions,phone,boardList,sponsorStrip,intro,
 const places = require('./venues.json');
 const {album,drawCover,venueImage,lightbox} = require('./photos.cjs');
 const {dateStrip} = require('./tdls.cjs');
+const {createHash} = require('node:crypto');
 const byId = id=>places.find(p=>p.id===id);
 const featured = ['8-ball','post-266','ice-house'].map(byId);
 const venues = [...places].sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true}));
 const draws = [...featured,...venues.filter(v=>v.draw && !featured.includes(v))];
 const boardTotal = type => venues.reduce((sum,p)=>sum+(p[type]||0),0);
+
+// Show the offline handout only while its venue and draw data still match.
+// The download is a dated snapshot. Updating the online listings takes priority.
+function playerGuide(data=places) {
+  const printed='7fc360388817c0c6b605592a69f5df302dd7382bfa491446f9d270653342b129';
+  const current=createHash('sha256').update(JSON.stringify(data)).digest('hex');
+  if(printed!==current)return '';
+  return `
+    <a class="save-guide" href="docs/sarasota-darts-player-guide.pdf" download>
+      ${icon('download')}<span><strong>Save player guide</strong><small>PDF · 2 pages · Dec 2026</small></span>
+    </a>`;
+}
 
 function preview(p) {
   const d=p.draw;
@@ -104,7 +117,7 @@ function venueRow(p) {
 }
 function directory() {
   const cities=[...new Set(venues.map(p=>p.city))].sort();
-  return `${intro('Where to play','Search by board type, address or neighborhood. Open a venue’s photos to see the space before you go.', 'Venue directory')}
+  return `${intro('Where to play','Search by board type, address or neighborhood. Open a venue’s photos to see the space before you go.', 'Venue directory',playerGuide())}
 <div class="wrap directory block">
   <form class="directory-tools" role="search" aria-label="Filter venues" hidden>
     <div class="search-input">${icon('search')}<input type="search" aria-label="Search by venue, street, city or ZIP" name="q" placeholder="Search venues, streets or ZIP" autocomplete="off"></div>
@@ -144,7 +157,7 @@ function eventCard(p) {
   </article>`;
 }
 function blindDraws() {
-  return `${intro('Blind draws','No partner needed. Sign up on your own and the organizer draws partners at random. All times are local.', 'Friday & Saturday darts')}
+  return `${intro('Blind draws','No partner needed. Sign up on your own and the organizer draws partners at random. All times are local.', 'Friday & Saturday darts',playerGuide())}
 <div class="wrap block events">
   <div class="draw-tools">
     <div class="schedule-note">${icon('calendar')}<span>Dates can change. <a href="${group}">Check this week’s group posts</a> or call the venue.</span></div>
@@ -157,4 +170,4 @@ function blindDraws() {
 ${banner('First blind draw?', 'Bring the right type of darts and arrive before sign-up closes. Ask the host about house rules, entry fees and optional pots.', '<a class="btn primary" href="shops.html">Find a dart shop '+icon('arrow')+'</a>')}
 ${lightbox()}`;
 }
-module.exports={home,directory,blindDraws};
+module.exports={home,directory,blindDraws,playerGuide};

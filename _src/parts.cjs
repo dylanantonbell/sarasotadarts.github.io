@@ -87,11 +87,11 @@ ${sponsors.map(s=>`      <a href="${esc(s.url)}" class="logo-${s.id}">${img(s.lo
   </div>
 </section>`;
 }
-function intro(title, sub, kicker) {
-  return `<div class="page-intro"><div class="wrap">
+function intro(title, sub, kicker,action='') {
+  return `<div class="page-intro"><div class="wrap${action?' intro-action':''}">
     <p class="eyebrow">${esc(kicker)}</p>
     <h1>${esc(title)}</h1>
-    <p class="lead">${sub}</p>
+    <p class="lead">${sub}</p>${action}
   </div></div>`;
 }
 function groupLink(label='Facebook group',cls='btn primary') {

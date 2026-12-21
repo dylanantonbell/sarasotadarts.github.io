@@ -80,6 +80,16 @@ The public pages check the list at load and periodically when visible. The full 
 
 An optional optimized preview goes in `img/thumbs/` with the same base name and a `.webp` extension. Use unique base names across folders. If you replace a photo, update the matching preview or use a new filename.
 
+## Printed and offline guides
+
+The [printable venue sign](docs/sarasota-darts-venue-sign.pdf) links to the current directory and draw listings. Both codes also work as buttons. The [player guide](docs/sarasota-darts-player-guide.pdf) is a dated, two-page copy with phone numbers, directions, league contacts and both board types. Neither file needs to change for a new party or season date.
+
+When you change `_src/venues.json`, the next build hides the player guide link on both pages. Publish the updated venue information right away. To restore the download, replace the PDF after reviewing its addresses, board counts, draw times, links and QR codes. Check sponsors and league contacts as well. Set the issue month in `playerGuide()` in [the page source](_src/play.cjs) and update `printed` with the output of this command, then rebuild and check the pages.
+
+```sh
+node -p "require('node:crypto').createHash('sha256').update(JSON.stringify(require('./_src/venues.json'))).digest('hex')"
+```
+
 ## Selected references and credits
 
 - [Ice House Pub](https://www.theicehousepub.com/darts/darts-at-the-icehouse) publishes its own draw details. The pub is in Punta Gorda, across the river from Port Charlotte.

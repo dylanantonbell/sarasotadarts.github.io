@@ -236,6 +236,18 @@ svg.icon { height: 1.2em; width: 1.2em; flex: none; vertical-align: middle }
 .page-intro h1 { font-size: clamp(3rem,5.7vw,5.25rem); font-style: italic; color: #fffef6; margin: 9px 0 11px; line-height: 1 }
 .lead { max-width: 62ch; color: #edf4ef; font-size: clamp(1.02rem,1.36vw,1.15rem); text-wrap: balance }
 .lead a { color: var(--butter) }
+.intro-action { display: grid; grid-template-columns: minmax(0,1fr) auto; column-gap: 32px }
+.intro-action > :not(.save-guide) { grid-column: 1 }
+.save-guide {
+  grid-column: 2; grid-row: 1 / 4; align-self: center; justify-self: start;
+  display: inline-flex; align-items: center; gap: 13px; padding: 12px 18px;
+  color: white; border: 1px solid #ffffff73; border-radius: 10px; background: #092d29b3;
+  text-decoration: none; line-height: 1.4;
+}
+.save-guide .icon { color: var(--gold); width: 1.45em; height: 1.45em }
+.save-guide small { display: block; color: #d8ebe3; font-weight: 500; font-size: .81rem; margin-top: 2px }
+.save-guide:hover, .save-guide:focus-visible { border-color: var(--gold); background: var(--night) }
+.venue-sign { border-top: 1px solid var(--line); width: 100%; margin-top: 18px; padding-top: 18px; min-height: 44px }
 .directory, .events, .gallery { padding-top: clamp(24px,3vw,44px) }
 .directory-tools, .draw-tools, .result-bar { display: flex; align-items: center; gap: 14px; justify-content: space-between; flex-wrap: wrap }
 .directory-tools { justify-content: flex-start; gap: 12px 14px }
@@ -509,6 +521,13 @@ body:has(#viewer[open]) { overflow: hidden }
   .event-row, .shop { grid-template-columns: 33% 1fr }
 }
 @media (max-width: 880px) {
+  .intro-action { display: block }
+  .save-guide { border: 0; background: none; padding: 0; gap: 8px; margin-top: 7px; min-height: 44px; max-width: 100%; font-size: .92rem; color: var(--butter) }
+  .save-guide .icon { width: 1.22em; height: 1.22em }
+  .save-guide span { display: flex; align-items: baseline; gap: 2px 10px; flex-wrap: wrap; min-width: 0 }
+  .save-guide strong { text-decoration: underline }
+  .save-guide small { margin: 0; font-size: .77rem }
+  .save-guide:hover, .save-guide:focus-visible { background: transparent; color: white }
   :root { --gutter: clamp(18px, 4.8vw, 42px); --block: 42px }
   .header-row { min-height: 66px; flex-wrap: wrap; padding-block: 11px; gap: 12px }
   .brand img { width: 39px; height: 39px }
