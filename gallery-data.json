@@ -1,27 +1,33 @@
 [
   {
-    "title": "8-Ball Lounge Blind Draw",
+    "title": "8-Ball Lounge",
     "category": "Blind Draws",
-    "image": "img/venues/8ball-interior.jpg",
-    "caption": "8-Ball Lounge hosts a steel tip blind draw every other Friday."
+    "image": "img/venues/8ball-exterior.jpg",
+    "caption": "The Webber Street venue for Friday steel-tip draws."
   },
   {
-    "title": "Fanatics Soft Tip",
+    "title": "American Legion Post 266",
+    "category": "Blind Draws",
+    "image": "img/venues/alpost266-interior.jpg",
+    "caption": "The hall at Post 266, home to Saturday soft-tip draws."
+  },
+  {
+    "title": "Fanatics Sports Bar & Grill",
     "category": "Blind Draws",
     "image": "img/blind-draws/fanaticssofttip.png",
-    "caption": "Fanatics soft tip blind draw information."
+    "caption": "Players on the soft-tip boards at Fanatics in Bradenton."
   },
   {
-    "title": "Ice House Pub Blind Draw",
+    "title": "Ice House Pub",
     "category": "Blind Draws",
     "image": "img/blind-draws/icehousepub-interior.png",
-    "caption": "The Ice House Pub steel tip blind draw."
+    "caption": "Steel-tip boards at the Saturday blind draw venue in Punta Gorda."
   },
   {
-    "title": "Last Call Soft Tip",
+    "title": "Last Call Tavern",
     "category": "Blind Draws",
     "image": "img/blind-draws/lastcall-interior.png",
-    "caption": "The Last Call soft tip blind draw location."
+    "caption": "The row of electronic boards at Last Call in Bradenton."
   },
   {
     "title": "TDLS 2025 State Team",
@@ -36,16 +42,16 @@
     "caption": "Monday Dart League Sarasota 2022 champions."
   },
   {
-    "title": "8-Ball Lounge Exterior",
+    "title": "8-Ball Lounge",
     "category": "Venues",
     "image": "img/venues/8ball-exterior.jpg",
-    "caption": "Exterior view of 8-Ball Lounge."
+    "caption": "The entrance to 8-Ball Lounge on Webber Street."
   },
   {
-    "title": "8-Ball Lounge Interior",
+    "title": "8-Ball Lounge sign",
     "category": "Venues",
     "image": "img/venues/8ball-interior.jpg",
-    "caption": "Interior dart area at 8-Ball Lounge."
+    "caption": "Look for the 8-Ball logo on Webber Street."
   },
   {
     "title": "American Legion Post 30 Exterior",
@@ -54,10 +60,10 @@
     "caption": "Exterior view of American Legion Post 30."
   },
   {
-    "title": "American Legion Post 30 Interior",
+    "title": "American Legion Post 30",
     "category": "Venues",
     "image": "img/venues/alpost30-interior.jpg",
-    "caption": "Interior dart area at American Legion Post 30."
+    "caption": "Views from inside and outside Sarasota Bay Post 30."
   },
   {
     "title": "American Legion Post 266 Exterior",
@@ -66,10 +72,10 @@
     "caption": "Exterior view of American Legion Post 266."
   },
   {
-    "title": "American Legion Post 266 Interior",
+    "title": "Post 266 hall",
     "category": "Venues",
     "image": "img/venues/alpost266-interior.jpg",
-    "caption": "Interior dart area at American Legion Post 266."
+    "caption": "The stage in the hall at American Legion Post 266."
   },
   {
     "title": "Coleman's Tavern Exterior",
@@ -78,28 +84,28 @@
     "caption": "Exterior view of Coleman's Tavern."
   },
   {
-    "title": "Coleman's Tavern Interior",
+    "title": "Inside Coleman’s Tavern",
     "category": "Venues",
     "image": "img/venues/colemans-tavern-interior.jpg",
-    "caption": "Interior dart area at Coleman's Tavern."
+    "caption": "The bar at Coleman’s on Fruitville Road."
   },
   {
-    "title": "Fox & Swan Exterior",
-    "category": "Venues",
+    "title": "Fox & Swan on Webber Street",
+    "category": "Archive",
     "image": "img/venues/foxandswan-exterior.jpg",
-    "caption": "Exterior view of Fox & Swan."
+    "caption": "Exterior view of Fox & Swan. Fox & Swan is no longer an active venue."
   },
   {
-    "title": "Fox & Swan Interior",
-    "category": "Venues",
+    "title": "Webber Street players",
+    "category": "Archive",
     "image": "img/venues/foxandswan-interior.jpg",
-    "caption": "Interior dart area at Fox & Swan."
+    "caption": "A group photo at the boards from the Fox & Swan collection. Fox & Swan is no longer an active venue."
   },
   {
-    "title": "Fox & Swan Dart Area",
-    "category": "Venues",
+    "title": "Webber Street dart night",
+    "category": "Archive",
     "image": "img/venues/foxandswan-interior2.png",
-    "caption": "Additional dart area photo from Fox & Swan."
+    "caption": "Players at the line in a photo from the Fox & Swan collection. Fox & Swan is no longer an active venue."
   },
   {
     "title": "Gateway Live Exterior",
@@ -108,16 +114,16 @@
     "caption": "Exterior view of Gateway Live."
   },
   {
-    "title": "Gateway Live Interior",
+    "title": "Inside Gateway Live",
     "category": "Venues",
     "image": "img/venues/gatewaylive-interior.jpg",
-    "caption": "Interior dart area at Gateway Live."
+    "caption": "The bar at Gateway Live in Gulf Gate."
   },
   {
-    "title": "King Seat Interior",
-    "category": "Venues",
+    "title": "King Seat",
+    "category": "Archive",
     "image": "img/venues/kingseat-interior.png",
-    "caption": "Interior dart area at King Seat."
+    "caption": "Players in front of the electronic boards at King Seat."
   },
   {
     "title": "Legends Sports Pub Exterior",
@@ -126,10 +132,10 @@
     "caption": "Exterior view of Legends Sports Pub."
   },
   {
-    "title": "Legends Sports Pub Interior",
+    "title": "Inside Legends Sports Pub",
     "category": "Venues",
     "image": "img/venues/legends-interior.jpg",
-    "caption": "Interior dart area at Legends Sports Pub."
+    "caption": "The bar at Legends in Southside Village."
   },
   {
     "title": "Linkster's Tap Room Exterior",
@@ -138,10 +144,10 @@
     "caption": "Exterior view of Linkster's Tap Room."
   },
   {
-    "title": "Linkster's Tap Room Interior",
+    "title": "Linksters Tap Room",
     "category": "Venues",
     "image": "img/venues/linksters-interior.jpg",
-    "caption": "Interior dart area at Linkster's Tap Room."
+    "caption": "Two illuminated steel-tip boards in South Sarasota."
   },
   {
     "title": "Man Cave Warehouse Exterior",
@@ -156,10 +162,10 @@
     "caption": "Exterior view of Paddy Wagon."
   },
   {
-    "title": "Paddy Wagon Interior",
+    "title": "Inside PaddyWagon Irish Pub",
     "category": "Venues",
     "image": "img/venues/paddywagon-interior.jpg",
-    "caption": "Interior dart area at Paddy Wagon."
+    "caption": "An evening view of the bar on Clark Road."
   },
   {
     "title": "Rendezvous Lounge Exterior",
@@ -168,10 +174,10 @@
     "caption": "Exterior view of Rendezvous Lounge."
   },
   {
-    "title": "Rendezvous Lounge Interior",
+    "title": "Inside Rendezvous Lounge",
     "category": "Venues",
     "image": "img/venues/rendezvous-interior.jpg",
-    "caption": "Interior dart area at Rendezvous Lounge."
+    "caption": "The bar at Rendezvous on North Lockwood Ridge Road."
   },
   {
     "title": "Shamrock Pub Exterior",
@@ -180,10 +186,10 @@
     "caption": "Exterior view of Shamrock Pub."
   },
   {
-    "title": "Shamrock Pub Interior",
+    "title": "Inside Shamrock Pub",
     "category": "Venues",
-    "image": "img/venues/shamrock-interior.jpg",
-    "caption": "Interior dart area at Shamrock Pub."
+    "image": "img/venues/shamrock-interior.webp",
+    "caption": "The bar at Shamrock on Ringling Boulevard."
   },
   {
     "title": "TDLS 2024 State Champions",
@@ -198,21 +204,39 @@
     "caption": "TDLS 2023 state champions."
   },
   {
-    "title": "Dave's Dart Shop Logo",
+    "title": "Dave’s Dart Shop sign",
     "category": "Logos",
     "image": "img/logos/davesdartshop-logo.png",
-    "caption": "Dave's Dart Shop logo."
+    "caption": "The purple window sign at Dave’s Dart Shop."
   },
   {
-    "title": "Louie's Bicycle Shop Logo",
+    "title": "Louie’s Bicycle Shop",
     "category": "Logos",
     "image": "img/logos/louiesbicycleshop-logo.png",
-    "caption": "Louie's Bicycle Shop logo."
+    "caption": "The green shop logo for Louie’s in North Port."
   },
   {
-    "title": "Man Cave Warehouse Logo",
+    "title": "Man Cave Warehouse",
     "category": "Logos",
     "image": "img/logos/mancave-logo.png",
-    "caption": "Man Cave Warehouse logo."
+    "caption": "TDLS State Team sponsor and local darts retailer."
+  },
+  {
+    "title": "Glass Bottom Tavern",
+    "category": "Venues",
+    "image": "img/venues/glass-bottom-tavern-exterior.jpg",
+    "caption": "The entrance to Glass Bottom Tavern on Fruitville Road."
+  },
+  {
+    "title": "Inside Glass Bottom Tavern",
+    "category": "Venues",
+    "image": "img/venues/glass-bottom-tavern-interior.jpg",
+    "caption": "The seating area inside Glass Bottom Tavern."
+  },
+  {
+    "title": "TriYield",
+    "category": "Logos",
+    "image": "img/logos/triyield.png",
+    "caption": "TDLS State Team sponsor based in Arcadia, Florida."
   }
 ]

@@ -1,80 +1,68 @@
-# sarasotadarts.github.io
-website for promoting darts in the Sarasota area (TDLS, MDLS, events, venues, etc.)
+# Sarasota Darts
 
-## Adding New Images
+[www.sarasotadarts.com](https://www.sarasotadarts.com/) is a community guide to darts along Florida’s Gulf Coast. Players can search the [venue directory](https://www.sarasotadarts.com/bars.html), check [blind draws](https://www.sarasotadarts.com/blinddraws.html) and [join a league](https://www.sarasotadarts.com/leagues.html).
 
-Images are organized by purpose inside the `img` folder:
+## Updating the site
 
-- `img/blind-draws/`
-- `img/tdls-teams/`
-- `img/mdls-teams/`
-- `img/venues/`
-- `img/state-team/`
-- `img/logos/`
+The site runs on GitHub Pages. The HTML and sitemap are generated locally. Use Node.js 22 or 24 for the commands below. No package installation is needed.
 
-The gallery page is driven from one file: `gallery-data.json`.
+| To change | Edit |
+| --- | --- |
+| Venue, board count, address, phone or draw | [`_src/venues.json`](_src/venues.json) |
+| Shops and TDLS State Team sponsors | [`_src/places.cjs`](_src/places.cjs) |
+| TDLS standings and snapshot date | [`_src/standings.json`](_src/standings.json) |
+| League contacts, photo gallery template, shops, sponsors or disclaimer | [`_src/community.cjs`](_src/community.cjs) |
+| Homepage, directory and draw layouts | [`_src/play.cjs`](_src/play.cjs) |
+| Navigation, footer, Facebook link and shared markup | [`_src/parts.cjs`](_src/parts.cjs) |
+| Page titles and descriptions | [`_src/build.cjs`](_src/build.cjs) |
+| Appearance or interactive behavior | [`style.css`](style.css) and [`site.js`](site.js) |
+| Gallery photo list | [`gallery-data.json`](gallery-data.json) |
 
-To add a new gallery image:
+After editing, run these commands from the repository folder.
 
-1. Add the image file to the correct folder.
-2. Open `gallery-data.json`.
-3. Add a new object to the JSON array.
-4. Use one of these categories exactly:
-   - `Blind Draws`
-   - `TDLS Teams`
-   - `MDLS Teams`
-   - `Venues`
-   - `State Team`
-   - `Logos`
-5. Commit and push the changes:
-
-```bash
-git add .
-git commit -m "Add new gallery images"
-git push
+```sh
+node _src/build.cjs
+node _src/check.cjs
+git diff --check
+git status --short
 ```
 
-Future AI workflow:
+Open `index.html` to review the site locally. For sharing buttons and live gallery updates, preview through a local HTTP server. Commit the data, images, source files and generated pages together. A push to `main` publishes the site. Check the public pages after GitHub Pages finishes building.
 
-When you upload a new image and say something like `Add this image to the TDLS Teams gallery`, the AI only needs to:
+The checker verifies page generation, JavaScript syntax, local files and fragments, board counts, draw types, phone numbers, directions, gallery entries, canonical URLs and sitemap coverage. Open third-party links in a browser to check their current content.
 
-1. Rename the image with a clear filename, such as `tdls-summer-2026-team.jpg`.
-2. Save it into the matching folder, such as `img/tdls-teams/`.
-3. Add one new object to `gallery-data.json` with the title, category, image path, and caption.
+## Venues and draws
 
-Example entries:
+- Keep each venue’s `id` stable. Players share URLs such as [Post 266](https://www.sarasotadarts.com/blinddraws.html#post-266). Use a different ID for each branch of a pub.
+- Use the street and unit number, city, ZIP and a ten-digit phone formatted as `941-555-0100`. The same fields supply directions, search and tap-to-call links.
+- Enter the number of bristle boards as `steel` and electronic boards as `soft`. Omit a type when there are none. Counts update on the homepage and with the directory filters. Use `aliases` for neighborhoods and familiar alternate names.
+- A venue with a `draw` appears on the blind draws page. Confirm the board type, frequency, times, entry and extras with the host. Schedules at 8-Ball and Post 266 can change. Avoid calculating future dates from a typical two-week interval.
+- The three featured draws on the homepage come from `featured` in `_src/play.cjs`. Update that selection before removing a featured venue or its draw.
+- For closures, move historical gallery photos to `Archive` and remove the venue from the active list.
+- Use the [Sarasota Darts group](https://www.facebook.com/groups/1084653745684918/) for announcements and contact. Publish personal contact details only with permission. When updating results, include the season and the date of the standings.
+
+## Adding a gallery photo
+
+1. Save an approved image with a descriptive lowercase filename under `img/blind-draws/`, `img/tdls-teams/`, `img/mdls-teams/`, `img/venues/`, `img/state-team/` or `img/logos/`.
+2. Add an entry to the array in `gallery-data.json`. Choose one of `State Team`, `TDLS Teams`, `MDLS Teams`, `Blind Draws`, `Venues`, `Logos` or `Archive`. Include the photographer’s credit when provided.
+3. The online gallery can pick up new files and JSON entries immediately in existing categories. Run the build and checks above to refresh the offline copy, links and thumbnails. The large image opens when a player selects the thumbnail.
 
 ```json
-[
-  {
-    "title": "June 2026 Blind Draw Winners",
-    "category": "Blind Draws",
-    "image": "img/blind-draws/june-2026-winners.jpg",
-    "caption": "Blind Draw winners from June 2026."
-  },
-  {
-    "title": "TDLS Summer 2026 Team",
-    "category": "TDLS Teams",
-    "image": "img/tdls-teams/tdls-summer-2026-team.jpg",
-    "caption": "TDLS team photo from the Summer 2026 season."
-  },
-  {
-    "title": "MDLS Spring 2026 Team",
-    "category": "MDLS Teams",
-    "image": "img/mdls-teams/mdls-spring-2026-team.jpg",
-    "caption": "MDLS team photo from the Spring 2026 season."
-  },
-  {
-    "title": "8-Ball Lounge Dart Area",
-    "category": "Venues",
-    "image": "img/venues/8ball-dart-area.jpg",
-    "caption": "Dart area at 8-Ball Lounge."
-  },
-  {
-    "title": "TDLS State Team 2026",
-    "category": "State Team",
-    "image": "img/state-team/tdls-state-team-2026.jpg",
-    "caption": "TDLS State Team photo from 2026."
-  }
-]
+{
+  "title": "Post 266 hall",
+  "category": "Venues",
+  "image": "img/venues/alpost266-interior.jpg",
+  "caption": "The stage in the hall at American Legion Post 266."
+}
 ```
+
+An optional optimized preview goes in `img/thumbs/` with the same base name and a `.webp` extension. Use unique base names across folders. If you replace a photo, update the matching preview or use a new filename.
+
+## Selected references and credits
+
+- [Ice House Pub](https://www.theicehousepub.com/darts/darts-at-the-icehouse) publishes its own draw details. The pub is in Punta Gorda, across the river from Port Charlotte.
+- Directory thumbnails link to their sources at [UTC Sarasota](https://utcsarasota.com/places/dine/scullers-draft-house/) and [PaddyWagon Fruitville Commons](https://www.paddywagonirishpub.com/fruitville-commons). [Florida American Legion](https://www.floridalegion.org/findpost/southwestern-area/district-8/post266-2/) lists the public Post 266 contact.
+- [Florida Dart Association championship results](https://www.floridadarts.org/rules/4_state_team_results.pdf) are the source for state titles and placements.
+- [Man Cave Warehouse](https://www.themancavewarehouse.com/) and [TriYield](https://www.triyield.com/) sponsor the TDLS State Team. Business logos belong to their respective owners.
+- The homepage dart close-up is an AI-generated illustration. The venue and team photos show actual locations and players.
+- Barlow Condensed and DM Sans are served locally under the [Barlow](fonts/Barlow-OFL.txt) and [DM Sans](fonts/DM-OFL.txt) open font licenses.

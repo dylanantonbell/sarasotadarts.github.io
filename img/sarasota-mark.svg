@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>Sarasota Darts</title>
+  <circle cx="27.5" cy="36.5" r="25" fill="#092D29"/>
+  <path d="M37 14a24 24 0 1 0 13 13" stroke="#ffc546" stroke-width="5"/>
+  <path d="M31.6 22.6a14.5 14.5 0 1 0 9.8 9.8" stroke="#fffdf3" stroke-width="4.5"/>
+  <circle cx="27.5" cy="36.5" r="5.5" fill="#ffc546"/>
+  <path d="M27 37 41 17l1-9L54 1l-1 10 10-1-7 12-9 1-20 14Z" fill="#ffc546"/>
+  <path d="M32 32 53 11l-6 12Z" fill="#f49326"/>
+  <path d="m27 37 20-21" stroke="#fffdf3" stroke-width="2" stroke-linecap="round"/>
+</svg>
