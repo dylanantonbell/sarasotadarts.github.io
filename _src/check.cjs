@@ -166,6 +166,15 @@ for(const p of places) {
   }
 }
 assert.equal(new Set(gallery.map(item=>item.image)).size,gallery.length,'Repeated image in gallery');
+for(const [page,html] of Object.entries(pages)){
+  const openers=html.match(/<a [^>]*\bdata-photo\b[^>]*>/g)||[];
+  if(!openers.length)continue;
+  assert.ok(ids[page].has('viewer') && html.includes('class="viewer-retry"'),`Missing viewer controls on ${page}`);
+  if(['sponsors.html','gallery.html'].includes(page)){
+    assert.ok(openers.every(a=>a.includes('class="photo-card"')),`Unreachable photo card on ${page}`);
+  }
+}
+assert.ok(pages['sponsors.html'].includes('class="photo-card"'),'The team section should have photos');
 for(const item of gallery) {
   assert.ok(item.title && item.category && item.caption);
   if(item.venue)assert.ok(item.view && places.some(p=>p.id===item.venue),`Missing view or venue for ${item.title}`);

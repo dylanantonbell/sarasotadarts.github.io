@@ -50,6 +50,7 @@ function lightbox() {
         <strong class="viewer-title"></strong>
         <span class="viewer-caption"></span>
         <span class="viewer-credit"></span>
+        <button type="button" class="viewer-retry" hidden>Retry full photo</button>
         <a class="viewer-place" hidden>${icon('pin')}Board counts &amp; directions ${icon('arrow')}</a>
       </figcaption>
     </figure>

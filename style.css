@@ -443,6 +443,7 @@ body:has(#viewer[open]) { overflow: hidden }
 .viewer-credit:empty { display: none }
 .viewer-credit a::after { content: ' ↗' }
 .viewer-credit a:hover { color: var(--butter) }
+.viewer-retry { color: var(--butter); justify-self: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; font-size: .91rem }
 .viewer-place { justify-self: center; display: inline-flex; align-items: center; gap: 6px; color: var(--butter); font-size: .9rem; min-height: 36px }
 .viewer-place:hover { color: white }
 .viewer-shell > button { color: white; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #174c42; border: 1px solid #ffffff54 }

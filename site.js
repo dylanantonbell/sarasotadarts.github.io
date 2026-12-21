@@ -344,6 +344,7 @@ function setupPhotos() {
   const caption = viewer.querySelector('.viewer-caption');
   const credit = viewer.querySelector('.viewer-credit');
   const place = viewer.querySelector('.viewer-place');
+  const retry = viewer.querySelector('.viewer-retry');
   const strip = viewer.querySelector('.viewer-strip');
   const prev = viewer.querySelector('.viewer-prev');
   const next = viewer.querySelector('.viewer-next');
@@ -354,6 +355,8 @@ function setupPhotos() {
     active = (index+items.length)%items.length;
     const item = items[active];
     const info = item.dataset;
+    retry.hidden = true;
+    photo.hidden = false;
     photo.alt = info.caption;
     photo.src = item.href;
     const name = venue || item.querySelector('.photo-title').textContent;
@@ -368,8 +371,7 @@ function setupPhotos() {
       link.textContent=info.credit;
       link.setAttribute('aria-label',`${info.credit} (photo source, opens in a new tab)`);
       credit.append(link);
-    } else if(info.credit) credit.textContent=info.credit;
-    else if(info.view) credit.textContent='Sarasota Darts collection';
+    } else credit.textContent=info.credit || 'Sarasota Darts collection';
     // Gallery visitors can go straight to the listing for this photo.
     place.hidden=!!venue || !info.venue || !/^[a-z0-9-]+$/.test(info.venue);
     if(place.hidden)place.removeAttribute('href');
@@ -400,9 +402,10 @@ function setupPhotos() {
     const link = event.target.closest('[data-photo]');
     if(!link || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)return;
     const album=link.closest('[data-album]');
-    // Keep prev/next within this location, even after directory filters change.
+    // Venue albums include hidden views of the same room. The gallery
+    // and Sponsors share ordinary photo cards, scoped to the current page.
     items=album ? Array.from(album.querySelectorAll('[data-photo]')) :
-      Array.from(document.querySelectorAll('.gallery [data-photo]')).filter(a=>!a.closest('[hidden]'));
+      Array.from(document.querySelectorAll('.photo-card[data-photo]')).filter(a=>!a.closest('[hidden]'));
     if(!items.includes(link))return;
     event.preventDefault();
     venue=album?.dataset.album || '';
@@ -413,6 +416,25 @@ function setupPhotos() {
     viewer.scrollTop=0;
   });
   viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()});
+  photo.addEventListener('error',()=>{
+    const item=items[active];
+    if(!item || !viewer.open || !photo.complete || !photo.hasAttribute('src'))return;
+    // A preview may already be cached on a phone with a weak connection.
+    // Offer it once and leave another full-size request up to the player.
+    const preview=item.dataset.thumb || item.querySelector('img')?.src;
+    retry.hidden=false;
+    if(photo.src===item.href && preview && new URL(preview,document.baseURI).href!==item.href) {
+      photo.src=preview;
+      retry.textContent='Showing preview · Retry full photo';
+    } else {
+      photo.hidden=true;
+      retry.textContent='Photo unavailable · Try again';
+    }
+  });
+  retry.addEventListener('click',()=>{
+    show(active);
+    close.focus({preventScroll:true});
+  });
   close.addEventListener('click',()=>viewer.close());
   prev.addEventListener('click',()=>show(active-1));
   next.addEventListener('click',()=>show(active+1));
