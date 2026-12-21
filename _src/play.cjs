@@ -1,5 +1,6 @@
 const {group,icon,esc,img,address,directions,phone,boardType,boardList,sponsorStrip,intro,groupLink,banner} = require('./parts.cjs');
 const places = require('./venues.json');
+const {dateStrip} = require('./tdls.cjs');
 const byId = id=>places.find(p=>p.id===id);
 const featured = ['8-ball','post-266','ice-house'].map(byId);
 const venues = [...places].sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true}));
@@ -31,6 +32,7 @@ function home() {
   </div>
 </section>
 ${sponsorStrip()}
+${dateStrip()}
 <section class="wrap block featured" aria-labelledby="draw-heading">
   <div class="section-heading">
     <h2 id="draw-heading">Local blind draws</h2>
@@ -59,7 +61,7 @@ ${sponsorStrip()}
   <div class="local-grid">
     <a href="gallery.html#state-team" class="local-photo">${img('state-team/tdls-2024-state-team-champions.png','TDLS players and trophies after winning the 2024 Florida state title')}<span>2024 TDLS State Champions ${icon('arrow')}</span></a>
     <div class="local-links">
-      <a href="leagues.html">${icon('trophy')}<span><strong>Local leagues</strong>Mondays, Tuesdays and soft-tip play</span>${icon('arrow')}</a>
+      <a href="leagues.html">${icon('trophy')}<span><strong>Local leagues</strong>League nights, DartConnect and standings</span>${icon('arrow')}</a>
       <a href="shops.html">${icon('bag')}<span><strong>Dart shops</strong>Boards, flights and replacement parts</span>${icon('arrow')}</a>
       <a href="gallery.html">${icon('photo')}<span><strong>Photo gallery</strong>Teams, draw nights and venues</span>${icon('arrow')}</a>
     </div>

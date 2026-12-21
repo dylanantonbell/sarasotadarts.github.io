@@ -9,6 +9,7 @@ execFileSync(process.execPath,['--check','site.js']);
 const {site,links,address} = require('./parts.cjs');
 const places = require('./venues.json');
 const {stores}=require('./places.cjs');
+const {events,filename}=require('./tdls.cjs');
 const gallery = require('../gallery-data.json');
 const read = file=>readFileSync(file,'utf8');
 const pages = Object.fromEntries([...Object.keys(links),'404'].map(name=>[name+'.html',read(name+'.html')]));
@@ -91,6 +92,23 @@ for(const item of gallery) {
   check(item.image,'gallery.html');
   assert.ok(pages['gallery.html'].includes(`href="${item.image}"`));
 }
+for (const event of events) {
+  assert.ok(ids['leagues.html'].has(event.id));
+  assert.ok(pages['index.html'].includes(`datetime="${event.start}"`));
+  assert.match(event.start,/^\d{4}-\d\d-\d\dT\d\d:\d\d:00-0[45]:00$/);
+  const start=new Date(event.start);
+  assert.equal(start.toLocaleDateString('sv-SE',{timeZone:'America/New_York'}),event.start.slice(0,10));
+  assert.equal(start.toLocaleTimeString('en-GB',{timeZone:'America/New_York'}),event.start.slice(11,19));
+  const raw=read(filename(event));
+  assert.ok(raw.endsWith('END:VCALENDAR\r\n'));
+  assert.ok(raw.split('\r\n').every(line=>Buffer.byteLength(line)<=75));
+  const unwrapped=raw.replaceAll('\r\n ','');
+  assert.ok(unwrapped.includes('DTSTART:'+start.toISOString().replace(/[-:]/g,'').replace('.000','')));
+  assert.ok(unwrapped.includes('SUMMARY:')&&unwrapped.includes('UID:'));
+  if(event.venue)assert.ok(unwrapped.includes(places.find(p=>p.id===event.venue).street));
+  for (const match of unwrapped.matchAll(/^URL:([^\r\n]+)/gm))check(match[1],filename(event));
+}
+console.log(`${events.length} calendar downloads checked in Sarasota local time.`);
 const total=t=>places.reduce((n,p)=>n+(p[t]||0),0);
 console.log(`${places.length} venues, ${total('steel')} steel, ${total('soft')} soft, ${places.filter(p=>p.draw).length} draws, ${gallery.length} gallery entries.`);
 console.log(`${referenced.size} local files, ${anchors} internal fragment references, ${maps.size} directions, ${phoneNumbers.size} phone links. No missing targets.`);

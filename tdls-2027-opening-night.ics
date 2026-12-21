@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sarasota Darts//TDLS//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:tdls-2027-opening-night@sarasotadarts.com
+DTSTAMP:20261221T210400Z
+DTSTART:20270113T003000Z
+SUMMARY:TDLS opening night
+DESCRIPTION:7:30 PM is the usual start time. Teams travel between venues. C
+ onfirm your first match location and start time with your captain.
+URL:https://www.sarasotadarts.com/leagues.html#2027-opening-night
+END:VEVENT
+END:VCALENDAR

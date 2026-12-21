@@ -1,5 +1,19 @@
 'use strict';
 
+function showLeagueDates(now=new Date()) {
+  const calendar = document.querySelector('[data-calendar]');
+  if(!calendar)return;
+  // Use Sarasota's calendar day even when the visitor is in another time zone.
+  const parts = new Intl.DateTimeFormat('en-US',{
+    timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'
+  }).formatToParts(now);
+  const dayPart = key=>parts.find(part=>part.type===key).value;
+  const today = [dayPart('year'),dayPart('month'),dayPart('day')].join('-');
+  const events = Array.from(calendar.querySelectorAll('[data-until]'));
+  for(const event of events)event.hidden = event.dataset.until<today;
+  calendar.hidden = events.every(event=>event.hidden);
+}
+
 // Pages and photo links remain usable without JavaScript.
 function setupMenu() {
   const toggle = document.querySelector('.menu-toggle');
@@ -240,6 +254,9 @@ function setupPhotos() {
   });
 }
 
+showLeagueDates();
+window.addEventListener('pageshow',event=>{if(event.persisted)showLeagueDates()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)showLeagueDates()});
 setupMenu();
 setupFilters();
 setupDrawLinks();

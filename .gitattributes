@@ -1,0 +1,2 @@
+# Serve iCalendar content lines with CRLF on every operating system.
+*.ics -text whitespace=cr-at-eol

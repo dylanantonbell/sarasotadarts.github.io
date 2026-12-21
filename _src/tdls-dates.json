@@ -1,0 +1,18 @@
+[
+  {
+    "id": "fall-2026-party",
+    "title": "Fall 2026 end-of-season party",
+    "short": "Season party",
+    "start": "2027-01-09T18:00:00-05:00",
+    "venue": "post-266",
+    "detail": "Celebrate the end of the Fall 2026 season at American Legion Post 266."
+  },
+  {
+    "id": "2027-opening-night",
+    "title": "TDLS opening night",
+    "short": "New season",
+    "start": "2027-01-12T19:30:00-05:00",
+    "usualTime": true,
+    "detail": "Teams travel between venues. Confirm your first match location and start time with your captain."
+  }
+]

@@ -147,6 +147,14 @@ svg.icon { height: 1.2em; width: 1.2em; flex: none; vertical-align: middle }
 .logo-triyield img { width: 118px; aspect-ratio: 320/135 }
 .sponsor-logos img { transition: transform .18s }
 .sponsor-logos a:hover img { transform: scale(1.06) }
+.date-strip { background: #e7f0e9; border-bottom: 1px solid #d1e2d8; font-size: .95rem }
+.date-strip > a, .date-strip strong, .strip-events, .strip-details { display: flex; align-items: center; gap: 10px }
+.date-strip > a { min-height: 58px; color: var(--ink); text-decoration: none; gap: clamp(20px,3vw,48px); padding-block: 11px }
+.date-strip strong { color: var(--pine); flex: none; font-size: 1.02rem }
+.strip-events { gap: 7px clamp(22px,3vw,48px); font-weight: 550; flex-wrap: wrap }
+.strip-events time { font-weight: 800; margin-right: 4px }
+.strip-details { margin-left: auto; font-weight: 750; color: var(--pine) }
+.date-strip a:hover .strip-details { text-decoration: underline }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px 18px; margin-bottom: 25px }
 .section-heading h2, .choice h2, .history h2 { font-size: clamp(2.15rem,3.25vw,3rem); line-height: 1.04; font-style: italic }
 .section-heading h2 { display: flex; align-items: center; gap: 14px }
@@ -294,6 +302,25 @@ input::placeholder { color: #62736e; opacity: 1 }
 .league h2 { margin: 12px 0; max-width: 17ch; line-height: 1.15 }
 .league p:not([class]) { margin-bottom: 18px }
 .league .text-link:first-of-type { margin-top: auto }
+.league-calendar { margin-bottom: var(--block) }
+.league-calendar .section-heading, .standings .section-heading { margin-bottom: 18px }
+.date-list, .season-links { background: white; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden }
+.date-row { display: flex; align-items: center; gap: 22px; padding: 22px 26px }
+.date-row:not([hidden]) ~ .date-row { border-top: 1px solid var(--line) }
+.date-row:target { background: #fffdf3; box-shadow: inset 4px 0 var(--gold) }
+.month-day { flex: none; width: 64px; text-align: center; padding: 9px 0; color: var(--gold); background: var(--forest); font-size: .83rem; font-weight: 800; letter-spacing: .12em; line-height: 1.05; border-radius: 9px; text-transform: uppercase }
+.month-day b { display: block; color: white; font: 800 2.05rem/1 var(--display); margin-top: 2px; letter-spacing: 0 }
+.date-copy { flex: auto; line-height: 1.4; font-size: .96rem }
+.date-copy h3 { margin: 5px 0; font-size: clamp(1.18rem,2vw,1.42rem) }
+.date-actions { margin-left: auto; display: flex; align-items: center; flex: none; gap: 22px }
+.date-actions .btn { padding-inline: 14px }
+.season-links, .season-links > div { display: flex; gap: 6px clamp(14px,2vw,30px); align-items: center }
+.season-links { padding: 18px 25px; margin-block: 22px }
+.season-links h3 { font-size: 1.18rem; flex: none; padding-right: 25px; border-right: 1px solid var(--line) }
+.season-links > div { flex-wrap: wrap; flex: auto; justify-content: space-between }
+.archive summary { cursor: pointer; font-weight: 700; color: var(--pine); line-height: 1.45; padding-block: 8px }
+.archive summary:hover { text-decoration: underline }
+.archive p { margin-top: 10px }
 .officers { font-size: .92rem; width: 100%; margin-bottom: 16px }
 .officers > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; border-top: 1px solid var(--line); padding-block: 7px }
 .officers dt { color: var(--ink); font-weight: 750 }
@@ -301,7 +328,6 @@ input::placeholder { color: #62736e; opacity: 1 }
 .contact .officers { margin-top: 13px }
 .standings, .history, .about, .sponsor-cards+.section-heading { margin-top: var(--block) }
 .standings h2, .contact h2, .photo-group h2 { font-size: clamp(1.75rem,2.5vw,2rem) }
-.archive { margin: 10px 0 4px; color: var(--pine); font-weight: 750 }
 .scroll-table { overflow-x: auto; margin-top: 18px; border-radius: 11px; border: 1px solid var(--line); background: white }
 table { width: 100%; border-collapse: collapse; text-align: center; font-size: .97rem; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap }
 thead { background: var(--forest); color: white; font-size: .86rem }
@@ -411,6 +437,9 @@ body:has(#viewer[open]) { overflow: hidden }
   .photo-grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
   .leagues-grid { gap: 14px }
   .league { --pad: 18px }
+  .season-links { display: block }
+  .season-links h3 { margin-bottom: 10px; border: 0 }
+  .season-links > div { justify-content: flex-start }
   .scroll-hint { display: block }
   .event-row, .shop { grid-template-columns: 33% 1fr }
 }
@@ -474,6 +503,8 @@ body:has(#viewer[open]) { overflow: hidden }
   .league > img { grid-column: 1; grid-row: 1 / span 6; margin: 0; width: 100%; aspect-ratio: auto; align-self: center; border-radius: 8px }
   .league > :not(img) { grid-column: 2 }
   .league h2 { max-width: none }
+  .date-row { gap: 18px; padding: 20px }
+  .date-actions { flex-direction: column-reverse; gap: 2px }
   .community { flex-direction: column; align-items: flex-start; gap: 15px }
   .sponsor-profile { gap: 26px; grid-template-columns: 150px 1fr }
   .footer-top { display: grid; grid-template-columns: 1.3fr 1fr }
@@ -501,6 +532,22 @@ body:has(#viewer[open]) { overflow: hidden }
   .logo-triyield img { width: 86px }
   .sponsors-row .text-link { display: none }
   .sponsors-row { padding-block: 14px }
+  .date-strip > a { gap: 12px; justify-content: space-between; padding-block: 12px }
+  .date-strip strong { font-size: .88rem; gap: 6px }
+  .strip-events { flex-direction: column; gap: 2px; font-size: .86rem; align-items: flex-start }
+  .strip-details { margin-left: 0 }
+  .strip-details span { display: none }
+  .league-calendar .section-heading, .standings .section-heading { gap: 3px 16px }
+  .date-row { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 12px 14px; align-items: start; padding: 18px }
+  .month-day { width: 48px; padding-block: 8px; font-size: .75rem }
+  .month-day b { font-size: 1.66rem }
+  .date-copy { font-size: .91rem }
+  .date-copy .frequency { line-height: 1.48; font-size: .71rem; letter-spacing: .07em }
+  .date-actions { grid-column: 1/-1; flex-direction: row-reverse; flex-wrap: wrap; margin: 0; gap: 6px 18px; justify-content: flex-end }
+  .date-actions a, .date-actions .btn { font-size: .88rem }
+  .season-links { padding: 18px }
+  .season-links > div { flex-direction: column; align-items: stretch; gap: 0 }
+  .season-links a { justify-content: space-between; min-height: 44px; border-top: 1px solid var(--line) }
   .cover { min-height: 120px }
   .preview-copy { padding: 16px }
   .draw-preview h3 { font-size: 1.17rem }
@@ -610,6 +657,11 @@ body:has(#viewer[open]) { overflow: hidden }
   :root { --gutter: 14px }
   .hero .btn { font-size: .84rem; gap: 6px; padding-inline: 5px }
   .brand { font-size: 1.32rem }
+  .date-strip > a { gap: 6px }
+  .date-strip strong .icon { display: none }
+  .date-row { padding: 14px }
+  .date-actions { gap: 4px 12px }
+  .date-actions .btn { padding-inline: 9px }
   .sponsors-row h2 { font-size: .59rem }
   .section-heading .text-link { font-size: .75rem }
   .choice-links a { padding: 12px 10px; gap: 4px }

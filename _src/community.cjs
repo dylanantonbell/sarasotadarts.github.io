@@ -3,14 +3,24 @@ const {stores,sponsors} = require('./places.cjs');
 const {lightbox} = require('./play.cjs');
 const photos = require('../gallery-data.json');
 const table = require('./standings.json');
+const {calendar,dartConnect} = require('./tdls.cjs');
 const championships = 'https://www.floridadarts.org/rules/4_state_team_results.pdf';
 const categories = ['State Team','TDLS Teams','MDLS Teams','Blind Draws','Venues','Logos','Archive'];
 const slug = category => category.toLowerCase().replaceAll(' ','-');
 
 function standings() {
   return `<section id="standings" class="standings">
-    <h2>TDLS standings archive</h2>
-    <p class="archive">${esc(table.season)} · DartConnect snapshot from ${esc(table.asOf)}</p>
+    <div class="section-heading">
+      <h2>TDLS on DartConnect</h2>
+      <a class="text-link" href="${dartConnect.tdls}">All TDLS seasons ${icon('out')}</a>
+    </div>
+    <p>Find your next venue, check scores or follow the standings. For the newest season, open the <a href="${dartConnect.tdls}">TDLS league page</a>.</p>
+    <div class="season-links">
+      <h3>${esc(dartConnect.season)}</h3>
+      <div>${dartConnect.links.map(([label,url])=>`<a class="text-link" href="${esc(url)}">${label} ${icon('out')}</a>`).join('\n        ')}</div>
+    </div>
+    <details class="archive">
+    <summary>${esc(table.season)} standings · Snapshot from ${esc(table.asOf)}</summary>
     <p>Division averages &nbsp; <strong>${table.average01}</strong> ’01 &nbsp; <strong>${table.averageCricket}</strong> Cricket</p>
     <div class="scroll-table" tabindex="0" role="region" aria-label="Team standings. Scroll horizontally for all statistics.">
       <table>
@@ -22,19 +32,21 @@ function standings() {
       </table>
     </div>
     <p class="scroll-hint">Swipe the table to see all stats.</p>
+    </details>
   </section>`;
 }
 function leagues() {
   return `${intro('Local leagues','Looking for a team or a chance to sub? Post in the <a href="'+group+'">Sarasota Darts Facebook group</a> with the nights you can play and your preferred board type.', 'League nights')}
 <div class="wrap block leagues">
+  ${calendar()}
   <div class="grid-three leagues-grid">
     <section id="tdls" class="league">
       ${img('state-team/tdls-2024-state-team-champions.png','The TDLS team with their 2024 state championship trophies')}
       <p class="frequency">Tuesdays · Steel tip</p>
       <h2>Tuesday Dart League of Sarasota</h2>
-      <p>Play singles and doubles around Sarasota. For TDLS openings and standings, ask <strong>Dylan Bell</strong>, <strong>Tammie Church</strong> or <strong>Mark Adams</strong>.</p>
+      <p>TDLS is a traveling league. Matches usually start at <strong>7:30 PM</strong> on Tuesdays. Ask <strong>Dylan Bell</strong>, <strong>Tammie Church</strong> or <strong>Mark Adams</strong> about playing or subbing.</p>
       ${groupLink('Contact TDLS','text-link')}
-      <a class="text-link" href="#standings">Past standings ${icon('arrow')}</a>
+      <a class="text-link" href="#standings">Schedule &amp; standings ${icon('arrow')}</a>
       <a class="text-link" href="docs/tdls-bylaws-2024.docx" download>${icon('download')} TDLS bylaws (DOCX)</a>
     </section>
     <section id="mdls" class="league">
@@ -43,6 +55,7 @@ function leagues() {
       <h2>Monday Dart League of Sarasota</h2>
       <p>MDLS offers a relaxed team night for new and experienced players. Ask for <strong>Michelle Bullock</strong> in the Sarasota Darts group to join a Monday team.</p>
       ${groupLink('Contact MDLS','text-link')}
+      <a class="text-link" href="${dartConnect.mdls}">MDLS on DartConnect ${icon('out')}</a>
       <a class="text-link" href="gallery.html#mdls-teams">MDLS photos ${icon('arrow')}</a>
     </section>
     <section id="soft-tip" class="league">

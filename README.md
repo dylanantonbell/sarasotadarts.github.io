@@ -11,6 +11,8 @@ The site runs on GitHub Pages. The HTML and sitemap are generated locally. Use N
 | Venue, board count, address, phone or draw | [`_src/venues.json`](_src/venues.json) |
 | Shops and TDLS State Team sponsors | [`_src/places.cjs`](_src/places.cjs) |
 | TDLS standings and snapshot date | [`_src/standings.json`](_src/standings.json) |
+| Confirmed parties and season starts | [`_src/tdls-dates.json`](_src/tdls-dates.json) |
+| DartConnect channel and season links | [`_src/tdls.cjs`](_src/tdls.cjs) |
 | League contacts, photo gallery template, shops, sponsors or disclaimer | [`_src/community.cjs`](_src/community.cjs) |
 | Homepage, directory and draw layouts | [`_src/play.cjs`](_src/play.cjs) |
 | Navigation, footer, Facebook link and shared markup | [`_src/parts.cjs`](_src/parts.cjs) |
@@ -40,6 +42,14 @@ The checker verifies page generation, JavaScript syntax, local files and fragmen
 - The three featured draws on the homepage come from `featured` in `_src/play.cjs`. Update that selection before removing a featured venue or its draw.
 - For closures, move historical gallery photos to `Archive` and remove the venue from the active list.
 - Use the [Sarasota Darts group](https://www.facebook.com/groups/1084653745684918/) for announcements and contact. Publish personal contact details only with permission. When updating results, include the season and the date of the standings.
+
+## TDLS calendar and DartConnect
+
+When a new season is posted, open the public [TDLS channel](https://tv.dartconnect.com/league/TuesDLS) while signed out. In `_src/tdls.cjs`, update the season label and paste the published links for that season. Keep the main channel link so players can find newer and older seasons. An organizer dashboard link requires special access.
+
+For a confirmed event, add a row to `_src/tdls-dates.json`. Keep the ID unique. Use the local date, time and Florida UTC offset (`-05:00` in winter or `-04:00` during daylight saving time). Set `venue` to an existing venue ID for a fixed address. Leave it out for a traveling league and tell players how to confirm the venue. Use `usualTime` when the time is typical. The build creates an iCalendar file for each event. Commit these files with the updated pages.
+
+The homepage and league notices hide after the local event day in browsers with JavaScript. The downloadable files keep working for previously shared URLs. Keep unconfirmed blind draws in the regular venue data.
 
 ## Adding a gallery photo
 
