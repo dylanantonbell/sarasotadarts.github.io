@@ -1,6 +1,6 @@
 // Generate plain HTML that works both on GitHub Pages and when opened from disk.
 const {resolve} = require('node:path');
-const {writeFileSync,readFileSync} = require('node:fs');
+const {writeFileSync,readFileSync,existsSync} = require('node:fs');
 process.chdir(resolve(__dirname,'..'));
 const {site,links,shell} = require('./parts.cjs');
 const {home,directory,blindDraws} = require('./play.cjs');
@@ -9,9 +9,9 @@ const {events,filename,calendarFile} = require('./tdls.cjs');
 
 const pages = {
   index: ['Sarasota Darts | Venues, Blind Draws & Leagues','Find steel-tip and soft-tip darts in Sarasota, University Park, Bradenton and Punta Gorda. Compare board counts, blind draws, local leagues and shops.', home],
-  bars: ['Dart Venues & Board Counts | Sarasota Darts','Search Sarasota-area dart venues by street, board type and city. Compare steel-tip and soft-tip board counts, call the bar or get directions.',directory],
+  bars: ['Dart Venues & Board Counts | Sarasota Darts','Find darts in Sarasota by street, board type or city. See entrances and dart areas, compare steel-tip and soft-tip board counts, call or get directions.',directory],
   blinddraws: ['Friday & Saturday Blind Draws | Sarasota Darts','Where to join a blind draw at 8-Ball Lounge, American Legion Post 266, Ice House Pub, Fanatics and Last Call. Check sign-up times, fees and hosts.',blindDraws],
-  leagues: ['Local Dart Leagues & Results | Sarasota Darts','Join Sarasota’s Tuesday traveling league, find Monday and soft-tip teams, and check TDLS dates, DartConnect schedules and standings.',leagues],
+  leagues: ['TDLS & MDLS Schedules, Standings & Leagues | Sarasota Darts','Open official TDLS and MDLS DartConnect schedules and standings. Join Sarasota’s steel-tip and soft-tip leagues or find Florida Dart Association rules.',leagues],
   shops: ['Dart Shops & Supplies | Sarasota Darts','Find local darts, flights, shafts, barrels, dartboards and accessories in Sarasota, North Port and Cape Coral.',shops],
   gallery: ['Photo Gallery | Sarasota Darts','Local team photos, Florida champions, blind draws, dart venues and more from the Sarasota Darts community.',gallery],
   sponsors: ['TDLS State Team Sponsors | Sarasota Darts','Thank you to Man Cave Warehouse and TriYield for sponsoring the Tuesday Dart League of Sarasota State Team.',sponsorPage],
@@ -27,7 +27,14 @@ function emit(path,text) {
   }
 }
 for (const [key,[title,desc,make]] of Object.entries(pages)) emit(key+'.html',shell(key,title,desc,make()));
-for (const event of events)emit(filename(event),calendarFile(event));
+for (const event of events) {
+  // Retain DTSTAMP on unchanged downloads so rebuilds are reproducible.
+  const file=filename(event);
+  const previous=existsSync(file)?readFileSync(file,'utf8').replaceAll('\r\n','\n'):'';
+  const stamp=previous.match(/^DTSTAMP:(\d{8}T\d{6}Z)$/m)?.[1];
+  const unchanged=stamp && calendarFile(event,stamp).replaceAll('\r\n','\n')===previous;
+  emit(file,calendarFile(event,unchanged?stamp:undefined));
+}
 emit('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${Object.keys(links).map(key=>`  <url><loc>${site}${key==='index'?'':key+'.html'}</loc></url>`).join('\n')}

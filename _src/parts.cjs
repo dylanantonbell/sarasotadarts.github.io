@@ -2,6 +2,7 @@ const {existsSync,readFileSync} = require('node:fs');
 const {createHash} = require('node:crypto');
 const {basename, extname} = require('node:path');
 const {sponsors} = require('./places.cjs');
+const {searchData}=require('./search.cjs');
 
 const group = 'https://www.facebook.com/groups/1084653745684918/';
 const site = 'https://www.sarasotadarts.com/';
@@ -102,6 +103,8 @@ function banner(title, desc, link=groupLink('Visit the group')) {
 function shell(key, title, desc, main) {
   const current = key === 'index' ? '' : `${key}.html`;
   const is404 = key === '404';
+  const preview=site+'img/sarasota-darts-share.jpg';
+  const previewAlt='Sarasota Darts · Venues, blind draws and leagues on Florida’s Gulf Coast';
   const menu = Object.entries(links).map(([id,name]) => `<a href="${id}.html"${key===id?' aria-current="page"':''}>${name}</a>`).join('\n      ');
   return `<!doctype html>
 <!-- Built by _src/build.cjs. Edit the source and rebuild with Node. -->
@@ -109,7 +112,8 @@ function shell(key, title, desc, main) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  ${is404 ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${site}${current}">`}
+  ${is404 ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${site}${current}">
+  <meta name="robots" content="max-image-preview:large">`}
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}">
   <meta name="theme-color" content="#092c27">
@@ -118,13 +122,27 @@ function shell(key, title, desc, main) {
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(desc)}">
   <meta property="og:url" content="${site}${current}">
-  <meta property="og:image" content="${site}img/tdls-teams/tdls-2025-state-team.webp">
-  <meta property="og:image:alt" content="The 2025 TDLS State Team">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="${preview}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${previewAlt}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="img/sarasota-mark.svg" type="image/svg+xml">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(desc)}">
+  <meta name="twitter:image" content="${preview}">
+  <meta name="twitter:image:alt" content="${previewAlt}">
+  <link rel="icon" href="favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256">
+  <link rel="icon" href="favicon-96x96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="site.webmanifest">
+  ${is404?'':searchData({key,title,desc,url:site+current,site,group,links})}
   <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${versioned('style.css')}">
+  ${key==='index'?'<noscript><style>[data-calendar] { display: none } [data-after-calendar][hidden] { display: block !important }</style></noscript>':''}
+  ${['index','leagues'].includes(key)?`<script src="${versioned('league-calendar.js')}" defer></script>`:''}
   <script src="${versioned('site.js')}" defer></script>
 </head>
 <body class="page-${key}">
@@ -164,4 +182,4 @@ ${['index','sponsors','404'].includes(key)?'':sponsorStrip()}
 </html>
 `.replace(/(href|src)="(?!#|https?:|tel:|\/)/g, match=>is404 ? match+'/' : match);
 }
-module.exports = {group,site,links,icon,esc,thumb,img,address,directions,phone,boardType,boardList,sponsorStrip,intro,groupLink,banner,shell};
+module.exports = {group,site,links,icon,esc,thumb,img,address,mapUrl,directions,phone,boardType,boardList,sponsorStrip,intro,groupLink,banner,shell};

@@ -1,5 +1,6 @@
-const {group,icon,esc,img,address,directions,phone,boardType,boardList,sponsorStrip,intro,groupLink,banner} = require('./parts.cjs');
+const {group,icon,esc,img,address,directions,phone,boardList,sponsorStrip,intro,groupLink,banner} = require('./parts.cjs');
 const places = require('./venues.json');
+const {album,drawCover,venueImage,lightbox} = require('./photos.cjs');
 const {dateStrip} = require('./tdls.cjs');
 const byId = id=>places.find(p=>p.id===id);
 const featured = ['8-ball','post-266','ice-house'].map(byId);
@@ -10,13 +11,18 @@ const boardTotal = type => venues.reduce((sum,p)=>sum+(p[type]||0),0);
 function preview(p) {
   const d=p.draw;
   return `<article class="draw-preview">
-    <div class="cover">${img(p.photo,'')}${boardType(d.type)}</div>
+    ${drawCover(p)}
     <div class="preview-copy">
       <p class="frequency">${esc(d.frequency)}</p>
       <h3><a href="blinddraws.html#${p.id}">${esc(p.name)} ${icon('arrow')}</a></h3>
       <p class="small-meta"><span>${icon('pin')}${p.city}</span><span>${icon('clock')}${d.time ? d.time+' start' : 'Call for time'}</span>${d.fee?`<span>${d.fee} entry</span>`:''}</p>
     </div>
   </article>`;
+}
+function drawCredit(venue) {
+  const [cover]=album(venue);
+  const credit=esc(cover.credit || 'Sarasota Darts collection');
+  return `<div><dt>${esc(venue.name)}</dt><dd>${cover.source?`<a href="${esc(cover.source)}">${credit}</a>`:credit}</dd></div>`;
 }
 function home() {
   return `<section class="hero">
@@ -41,7 +47,13 @@ ${dateStrip()}
   <div class="grid-three">
     ${featured.map(preview).join('\n    ')}
   </div>
-  <p class="notice">${icon('info')}<span>Dates can change. Check the <a href="${group}">Sarasota Darts Facebook group</a> before heading out.</span></p>
+  <div class="draw-notes">
+    <p class="notice">${icon('info')}<span>Dates can change. Check the <a href="${group}">Sarasota Darts Facebook group</a> before heading out.</span></p>
+    <details class="archive draw-credits">
+      <summary>Photo credits</summary>
+      <dl>${featured.map(drawCredit).join('\n        ')}</dl>
+    </details>
+  </div>
 </section>
 <section class="home-venues">
   <div class="wrap choice">
@@ -76,11 +88,10 @@ function venueRow(p) {
   if(tags.length===2)tags.push('both');
   return `<article id="${p.id}" class="venue-row" data-types="${tags.join(' ')}" data-steel="${p.steel||0}" data-soft="${p.soft||0}" data-city="${p.city}" data-draw="${!!p.draw}" data-search="${esc([p.name,address(p),p.aliases,p.note,p.phone].filter(Boolean).join(' '))}">
     <div class="venue-info">
-      ${p.photo ? `<a href="img/${p.photo}" data-photo data-caption="${esc(p.alt)}" class="directory-image" aria-label="View photo of ${esc(p.name)}">${img(p.photo,p.alt)}${icon('expand')}</a>` : `<a class="directory-image" aria-label="See ${esc(p.name)} at ${esc(p.credit)}" href="${esc(p.source)}">${img('thumbs/'+p.preview,p.alt)}${icon('out')}</a>`}
+      ${venueImage(p)}
       <div>
         <h2>${esc(p.name)}</h2>
         <p class="street">${esc(p.street)}<br>${p.city}, FL ${p.zip}</p>
-        ${p.credit?`<p class="photo-source">Photo from <a href="${esc(p.source)}">${esc(p.credit)}</a></p>`:''}
       </div>
     </div>
     <div class="equipment">
@@ -91,19 +102,9 @@ function venueRow(p) {
     <div class="row-actions">${directions(p,'btn pale')}${phone(p)}</div>
   </article>`;
 }
-function lightbox() {
-  return `<dialog id="viewer" aria-label="Photo viewer">
-  <div class="viewer-shell">
-    <button class="viewer-close" type="button" aria-label="Close photo" autofocus>${icon('close')}</button>
-    <button class="viewer-prev" type="button" aria-label="Previous photo">${icon('chevron')}</button>
-    <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
-    <button class="viewer-next" type="button" aria-label="Next photo">${icon('chevron')}</button>
-  </div>
-</dialog>`;
-}
 function directory() {
   const cities=[...new Set(venues.map(p=>p.city))].sort();
-  return `${intro('Where to play','Find a board by type, address or neighborhood. Call ahead for open boards and guest access.', 'Venue directory')}
+  return `${intro('Where to play','Search by board type, address or neighborhood. Open a venue’s photos to see the space before you go.', 'Venue directory')}
 <div class="wrap directory block">
   <form class="directory-tools" role="search" aria-label="Filter venues" hidden>
     <div class="search-input">${icon('search')}<input type="search" aria-label="Search by venue, street, city or ZIP" name="q" placeholder="Search venues, streets or ZIP" autocomplete="off"></div>
@@ -116,14 +117,14 @@ function directory() {
     ${venues.map(venueRow).join('\n    ')}
   </div>
   <div class="empty" hidden><h2>No venues found</h2><p>Try another name, city or board type.</p><button class="btn dark" data-reset>Show all venues</button></div>
-  <p class="notice">${icon('info')}<span>Board counts come from local players and venues. <a href="contact.html#updates">Report a change</a>.</span></p>
+  <p class="notice">${icon('info')}<span>Board counts come from local players and venues. Call ahead for open boards and guest access. <a href="contact.html#updates">Report a change</a>.</span></p>
 </div>
 ${lightbox()}`;
 }
 function eventCard(p) {
   const d=p.draw;
   return `<article id="${p.id}" class="event-row" data-types="${d.type}">
-    <div class="event-photo">${img(p.photo,p.alt)}${boardType(d.type)}</div>
+    ${venueImage(p,true)}
     <div class="event-info">
       <p class="frequency">${esc(d.frequency)}</p>
       <h2>${esc(p.name)}</h2>
@@ -153,6 +154,7 @@ function blindDraws() {
     ${draws.map(eventCard).join('\n    ')}
   </div>
 </div>
-${banner('First blind draw?', 'Bring the right type of darts and arrive before sign-up closes. Ask the host about house rules, entry fees and optional pots.', '<a class="btn primary" href="shops.html">Find a dart shop '+icon('arrow')+'</a>')}`;
+${banner('First blind draw?', 'Bring the right type of darts and arrive before sign-up closes. Ask the host about house rules, entry fees and optional pots.', '<a class="btn primary" href="shops.html">Find a dart shop '+icon('arrow')+'</a>')}
+${lightbox()}`;
 }
-module.exports={home,directory,blindDraws,lightbox};
+module.exports={home,directory,blindDraws};

@@ -10,8 +10,103 @@ function showLeagueDates(now=new Date()) {
   const dayPart = key=>parts.find(part=>part.type===key).value;
   const today = [dayPart('year'),dayPart('month'),dayPart('day')].join('-');
   const events = Array.from(calendar.querySelectorAll('[data-until]'));
-  for(const event of events)event.hidden = event.dataset.until<today;
-  calendar.hidden = events.every(event=>event.hidden);
+  const next=document.querySelector('[data-after-calendar]');
+  let visible=0;
+  for(const event of events) {
+    event.hidden=event.dataset.until<today || (!!next && visible>=2);
+    if(!event.hidden)visible++;
+  }
+  calendar.hidden=visible===0;
+  if(next)next.hidden=!calendar.hidden;
+  return !calendar.hidden;
+}
+
+// A GitHub edit to one public file can refresh both pages, even before the
+// next full build. Keep the current view if data is unavailable or invalid.
+function setupLeagueDates() {
+  const source=document.querySelector('#date-data');
+  if(!source || typeof leagueCalendar==='undefined' || !/^https?:$/.test(location.protocol))return;
+  const {book,events}=JSON.parse(source.textContent);
+  const calendar=document.querySelector('[data-calendar]');
+  const heading=calendar.querySelector('[data-date-heading]');
+  const full=calendar.querySelector('.date-list');
+  const list=full || calendar.querySelector('.strip-events');
+  let last=JSON.stringify(events),checked=0,busy=false,downloads=[];
+  async function refresh() {
+    if(busy || document.hidden || Date.now()-checked<600000)return;
+    busy=true;
+    const urls=[];
+    try {
+      const response=await fetch('league-dates.json',{cache:'no-cache'});
+      if(!response.ok)return;
+      const next=leagueCalendar.prepare(await response.json(),book.venues);
+      checked=Date.now();
+      const key=JSON.stringify(next);
+      if(last===key)return;
+      const hrefFor=event=>{
+        const file=leagueCalendar.calendarFile(event,book);
+        const url=URL.createObjectURL(new Blob([file],{type:'text/calendar;charset=utf-8'}));
+        urls.push(url);
+        return url;
+      };
+      // The shared renderer escapes text and validates IDs, league names,
+      // dates and venue references before updating the published markup.
+      list.innerHTML=full?leagueCalendar.rows(next,book,hrefFor):leagueCalendar.strip(next);
+      heading.textContent=leagueCalendar.heading(next);
+      downloads.forEach(url=>URL.revokeObjectURL(url));
+      downloads=urls;
+      last=key;
+      watchLeagueDates();
+      if(full && location.hash && !window.scrollY)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    } catch {
+      if(downloads!==urls)urls.forEach(url=>URL.revokeObjectURL(url));
+    } finally { busy=false; }
+  }
+  refresh();
+  // A page left on display can pick up newly posted or corrected notices.
+  window.setInterval(refresh,30*60*1000);
+  document.addEventListener('visibilitychange',refresh);
+  window.addEventListener('pageshow',event=>{if(event.persisted)refresh()});
+}
+
+// Only update local notices. No background requests to league services.
+let dateTimer;
+function watchLeagueDates() {
+  clearTimeout(dateTimer);
+  if(showLeagueDates() && !document.hidden) {
+    // Refresh on minute boundaries, including midnight in Sarasota.
+    dateTimer=setTimeout(watchLeagueDates,60000-Date.now()%60000+50);
+  }
+}
+
+// Load a league's own unmodified public page only when a visitor opens it.
+// The regular links work without scripting or on devices without dialogs.
+function setupLeagueChannels() {
+  const dialog=document.querySelector('#league-viewer');
+  if(!dialog?.showModal)return;
+  const slot=dialog.querySelector('.channel-frame');
+  const title=dialog.querySelector('#channel-title');
+  const direct=dialog.querySelector('a');
+  for(const link of document.querySelectorAll('[data-league]')) {
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click',event=>{
+      if(event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)return;
+      event.preventDefault();
+      const league=link.dataset.league.toUpperCase();
+      title.textContent=league+' · DartConnect';
+      direct.href=link.href;
+      const page=document.createElement('iframe');
+      page.title=league+' official DartConnect page';
+      page.referrerPolicy='no-referrer';
+      page.sandbox='allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-downloads';
+      page.src=link.href;
+      slot.replaceChildren(page);
+      dialog.showModal();
+    });
+  }
+  dialog.querySelector('button').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+  dialog.addEventListener('close',()=>slot.replaceChildren());
 }
 
 // Pages and photo links remain usable without JavaScript.
@@ -196,15 +291,21 @@ async function refreshGallery() {
     const grid = section.querySelector('.photo-grid');
     const cards = Array.from(grid.children);
     if(group.length===cards.length && group.every((item,i)=>
-      item.image===cards[i].getAttribute('href') && item.title===cards[i].lastElementChild.textContent &&
-      item.caption===cards[i].dataset.caption))continue;
+      item.image===cards[i].getAttribute('href') && item.title===cards[i].querySelector('.photo-title').textContent &&
+      ['caption','credit','source','view','venue'].every(key=>(item[key]||'')===(cards[i].dataset[key]||''))))continue;
     const images = new Map(cards.map(card=>[card.getAttribute('href'),card.querySelector('img').getAttribute('src')]));
     const fresh = group.map(item=>{
       const card = template.cloneNode(true);
       card.href = item.image;
-      card.dataset.caption = item.caption;
+      for(const key of ['caption','credit','source','view','venue']) {
+        if(typeof item[key]==='string' && item[key])card.dataset[key]=item[key];
+        else delete card.dataset[key];
+      }
       card.querySelector('img').src = images.get(item.image) || item.image;
-      card.lastElementChild.textContent = item.title;
+      card.querySelector('.photo-title').textContent = item.title;
+      const byline=card.querySelector('small');
+      byline.textContent=card.dataset.credit||'';
+      byline.hidden=!byline.textContent;
       return card;
     });
     grid.replaceChildren(...fresh);
@@ -217,46 +318,113 @@ async function refreshGallery() {
 function setupPhotos() {
   const viewer = document.querySelector('#viewer');
   if (!viewer || !viewer.showModal) return;
-  const photo = viewer.querySelector('img');
-  const text = viewer.querySelector('figcaption');
+  const photo = viewer.querySelector('.viewer-stage img');
+  const title = viewer.querySelector('.viewer-title');
+  const caption = viewer.querySelector('.viewer-caption');
+  const credit = viewer.querySelector('.viewer-credit');
+  const place = viewer.querySelector('.viewer-place');
+  const strip = viewer.querySelector('.viewer-strip');
   const prev = viewer.querySelector('.viewer-prev');
   const next = viewer.querySelector('.viewer-next');
   const close = viewer.querySelector('.viewer-close');
-  let items=[], active=0;
+  let items=[], active=0, venue='', swipe;
+
   function show(index) {
     active = (index+items.length)%items.length;
     const item = items[active];
-    photo.alt=item.querySelector('img').alt || item.textContent.trim();
-    photo.src=item.href;
-    text.textContent=`${item.dataset.caption} (${active+1} of ${items.length})`;
-    prev.hidden=next.hidden=items.length<2;
+    const info = item.dataset;
+    photo.alt = info.caption;
+    photo.src = item.href;
+    const name = venue || item.querySelector('.photo-title').textContent;
+    title.textContent = items.length>1 ? `${name} · ${active+1} of ${items.length}` : name;
+    caption.textContent = info.caption;
+    credit.replaceChildren();
+    if(info.credit && info.source?.startsWith('https://')) {
+      const link=document.createElement('a');
+      link.href=info.source;
+      link.target='_blank';
+      link.rel='noopener noreferrer';
+      link.textContent=info.credit;
+      link.setAttribute('aria-label',`${info.credit} (photo source, opens in a new tab)`);
+      credit.append(link);
+    } else if(info.credit) credit.textContent=info.credit;
+    else if(info.view) credit.textContent='Sarasota Darts collection';
+    // Gallery visitors can go straight to the listing for this photo.
+    place.hidden=!!venue || !info.venue || !/^[a-z0-9-]+$/.test(info.venue);
+    if(place.hidden)place.removeAttribute('href');
+    else place.href='bars.html#'+info.venue;
+    for(const [i,button] of Array.from(strip.children).entries()){
+      button.setAttribute('aria-pressed',String(i===active));
+    }
+  }
+  function prepareStrip() {
+    strip.replaceChildren();
+    strip.hidden=!venue || items.length<2;
+    if(strip.hidden)return;
+    for(const [i,item] of items.entries()) {
+      const button=document.createElement('button');
+      button.type='button';
+      button.setAttribute('aria-label',`${item.dataset.view}, photo ${i+1} of ${items.length}`);
+      const image=document.createElement('img');
+      image.src=item.dataset.thumb || item.querySelector('img').src;
+      image.alt='';
+      const label=document.createElement('span');
+      label.textContent=item.dataset.view;
+      button.append(image,label);
+      button.addEventListener('click',()=>show(i));
+      strip.append(button);
+    }
   }
   document.addEventListener('click',event=>{
     const link = event.target.closest('[data-photo]');
-    if(!link)return;
-    if(event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)return;
+    if(!link || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)return;
+    const album=link.closest('[data-album]');
+    // Keep prev/next within this location, even after directory filters change.
+    items=album ? Array.from(album.querySelectorAll('[data-photo]')) :
+      Array.from(document.querySelectorAll('.gallery [data-photo]')).filter(a=>!a.closest('[hidden]'));
+    if(!items.includes(link))return;
     event.preventDefault();
-    items=Array.from(document.querySelectorAll('[data-photo]')).filter(a=>!a.closest('[hidden]'));
+    venue=album?.dataset.album || '';
+    prev.hidden=next.hidden=items.length<2;
+    prepareStrip();
     show(items.indexOf(link));
     viewer.showModal();
+    viewer.scrollTop=0;
   });
   viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()});
   close.addEventListener('click',()=>viewer.close());
   prev.addEventListener('click',()=>show(active-1));
   next.addEventListener('click',()=>show(active+1));
   viewer.addEventListener('keydown',event=>{
-    if(event.key==='ArrowLeft')show(active-1);
-    if(event.key==='ArrowRight')show(active+1);
+    if(event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft','ArrowRight'].includes(event.key))return;
+    event.preventDefault();
+    show(active+(event.key==='ArrowRight'?1:-1));
   });
+  photo.addEventListener('touchstart',event=>{
+    swipe=event.touches.length===1?event.touches[0]:null;
+  },{passive:true});
+  photo.addEventListener('touchcancel',()=>{swipe=null});
+  photo.addEventListener('touchend',event=>{
+    if(!swipe)return;
+    const dx=event.changedTouches[0].clientX-swipe.clientX;
+    const dy=event.changedTouches[0].clientY-swipe.clientY;
+    swipe=null;
+    if(Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)*1.5)show(active+(dx<0?1:-1));
+  },{passive:true});
   viewer.addEventListener('close',()=>{
+    swipe=null;
     photo.removeAttribute('src');
-    text.textContent='';
+    strip.replaceChildren();
+    credit.replaceChildren();
+    items=[];
   });
 }
 
-showLeagueDates();
-window.addEventListener('pageshow',event=>{if(event.persisted)showLeagueDates()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)showLeagueDates()});
+watchLeagueDates();
+setupLeagueDates();
+window.addEventListener('pageshow',event=>{if(event.persisted)watchLeagueDates()});
+document.addEventListener('visibilitychange',watchLeagueDates);
+setupLeagueChannels();
 setupMenu();
 setupFilters();
 setupDrawLinks();

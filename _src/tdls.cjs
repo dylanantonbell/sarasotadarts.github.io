@@ -1,6 +1,11 @@
-const {site,icon,esc,address,directions} = require('./parts.cjs');
-const events = require('./tdls-dates.json');
+const {site,icon,address,mapUrl} = require('./parts.cjs');
+const {prepare,heading,strip,rows,filename,calendarFile} = require('../league-calendar.js');
 const venues = require('./venues.json');
+const events = prepare(require('../league-dates.json'),venues);
+const book={
+  site,calendar:icon('calendar'),route:icon('route'),
+  venues:venues.map(v=>({id:v.id,name:v.name,location:v.street+', '+v.city,address:address(v),map:mapUrl(v)}))
+};
 const dartConnect = {
   tdls:'https://tv.dartconnect.com/league/TuesDLS',
   mdls:'https://tv.dartconnect.com/league/MDLS',
@@ -13,72 +18,37 @@ const dartConnect = {
     ['Playoff standings','https://tv.dartconnect.com/league/TuesDLS/24004/ps/standings']
   ]
 };
-const format = (event,opts)=>new Date(event.start).toLocaleString('en-US',{timeZone:'America/New_York',...opts});
-const date = event=>event.start.slice(0,10);
-const time = event=>format(event,{hour:'numeric',minute:'2-digit'}).replace(':00','');
-const place = event=>venues.find(venue=>venue.id===event.venue);
-const filename = event=>`tdls-${event.id}.ics`;
 
+// Keep the original HTML and calendar files as an offline fallback. The
+// browser can also use dates published by editing league-dates.json alone.
+function dateData(full) {
+  const data={events,book:full?book:{venues:venues.map(v=>({id:v.id}))}};
+  return `<script type="application/json" id="date-data">${JSON.stringify(data).replaceAll('<','\\u003c')}</script>`;
+}
 function dateStrip(){
-  if(!events.length)return '';
-  return `<aside class="date-strip" data-calendar>
+  return `<aside class="date-strip" data-calendar data-nosnippet${events.length?'':' hidden'}>
   <a class="wrap" href="leagues.html#tdls-dates">
-    <strong>${icon('calendar')}TDLS dates</strong>
-    <span class="strip-events">
-      ${events.map(e=>`<span data-until="${date(e)}"><time datetime="${e.start}">${format(e,{month:'short',day:'numeric'})}</time> ${esc(e.short)}</span>`).join('\n      ')}
-    </span>
+    <strong>${icon('calendar')}<span data-date-heading>${heading(events)}</span></strong>
+    <span class="strip-events">${strip(events)}</span>
     <span class="strip-details"><span>Details</span>${icon('arrow')}</span>
   </a>
-</aside>`;
+</aside>
+<aside class="date-strip" data-after-calendar${events.length?' hidden':''}>
+  <a class="wrap" href="leagues.html#standings">
+    <strong>${icon('calendar')}League schedules</strong>
+    <span class="strip-events">TDLS &amp; MDLS on DartConnect</span>
+    <span class="strip-details"><span>View schedules</span>${icon('arrow')}</span>
+  </a>
+</aside>
+${dateData(false)}`;
 }
 function calendar(){
-  if(!events.length)return '';
-  return `<section id="tdls-dates" class="league-calendar" data-calendar>
-    <div class="section-heading"><h2>TDLS dates</h2><a class="text-link" href="#standings">DartConnect results ${icon('arrow')}</a></div>
+  return `<section id="tdls-dates" class="league-calendar" data-calendar data-nosnippet${events.length?'':' hidden'}>
+    <div class="section-heading"><h2 data-date-heading>${heading(events)}</h2><a class="text-link" href="#standings">TDLS &amp; MDLS schedules ${icon('arrow')}</a></div>
     <div class="date-list">
-      ${events.map(e=>{
-        const p=place(e);
-        if(e.venue && !p)throw Error('Unknown event venue '+e.venue);
-        return `<article class="date-row" id="${e.id}" data-until="${date(e)}">
-          <time class="month-day" datetime="${e.start}" aria-label="${format(e,{dateStyle:'full'})}">${format(e,{month:'short'})}<b>${format(e,{day:'numeric'})}</b></time>
-          <div class="date-copy">
-            <p class="frequency">${format(e,{weekday:'long',month:'short',day:'numeric',year:'numeric'})} · ${e.usualTime?'Usual start ':''}${time(e)}</p>
-            <h3>${esc(e.title)}</h3>
-            ${p?`<a href="bars.html#${p.id}">${esc(p.name)}</a> · ${esc(p.street)}, ${esc(p.city)}`:esc(e.detail)}
-          </div>
-          <div class="date-actions">
-            ${p?directions(p):''}
-            <a class="btn pale" download href="${filename(e)}" aria-label="Add ${esc(e.title)} to calendar">${icon('calendar')}Add to calendar</a>
-          </div>
-        </article>`;
-      }).join('\n      ')}
+      ${rows(events,book)}
     </div>
-  </section>`;
+  </section>
+  ${dateData(true)}`;
 }
-
-// Calendar files use UTC instants. No end time or duration has been announced.
-const icsEscape = s=>s.replaceAll('\\','\\\\').replaceAll(',','\\,').replaceAll(';','\\;').replace(/\r?\n/g,'\\n');
-function fold(s) {
-  const lines=[];
-  let line='';
-  for(const ch of s){
-    if(Buffer.byteLength(line+ch)>75){lines.push(line);line=' ';}
-    line+=ch;
-  }
-  return [...lines,line].join('\r\n');
-}
-function calendarFile(e){
-  const start=new Date(e.start).toISOString().replace(/[-:]/g,'').replace('.000','');
-  const p=place(e);
-  const description=(e.usualTime?time(e)+' is the usual start time. ':'')+e.detail;
-  const fields=[
-    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sarasota Darts//TDLS//EN','CALSCALE:GREGORIAN',
-    'BEGIN:VEVENT',`UID:tdls-${e.id}@sarasotadarts.com`,'DTSTAMP:20261221T210400Z',
-    `DTSTART:${start}`,`SUMMARY:${icsEscape(e.title.startsWith('TDLS')?e.title:'TDLS '+e.title)}`,
-    `DESCRIPTION:${icsEscape(description)}`,
-    ...(p?[`LOCATION:${icsEscape(p.name+', '+address(p))}`]:[]),
-    `URL:${site}leagues.html#${e.id}`,'END:VEVENT','END:VCALENDAR'
-  ];
-  return fields.map(fold).join('\r\n')+'\r\n';
-}
-module.exports = {dartConnect,events,calendar,dateStrip,filename,calendarFile};
+module.exports = {dartConnect,events,calendar,dateStrip,filename,calendarFile:(e,stamp)=>calendarFile(e,book,stamp)};

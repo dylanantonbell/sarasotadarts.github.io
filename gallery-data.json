@@ -1,33 +1,15 @@
 [
   {
-    "title": "8-Ball Lounge",
-    "category": "Blind Draws",
-    "image": "img/venues/8ball-exterior.jpg",
-    "caption": "The Webber Street venue for Friday steel-tip draws."
+    "title": "TDLS 2024 State Champions",
+    "category": "State Team",
+    "image": "img/state-team/tdls-2024-state-team-champions.png",
+    "caption": "TDLS 2024 state team champions."
   },
   {
-    "title": "American Legion Post 266",
-    "category": "Blind Draws",
-    "image": "img/venues/alpost266-interior.jpg",
-    "caption": "The hall at Post 266, home to Saturday soft-tip draws."
-  },
-  {
-    "title": "Fanatics Sports Bar & Grill",
-    "category": "Blind Draws",
-    "image": "img/blind-draws/fanaticssofttip.png",
-    "caption": "Players on the soft-tip boards at Fanatics in Bradenton."
-  },
-  {
-    "title": "Ice House Pub",
-    "category": "Blind Draws",
-    "image": "img/blind-draws/icehousepub-interior.png",
-    "caption": "Steel-tip boards at the Saturday blind draw venue in Punta Gorda."
-  },
-  {
-    "title": "Last Call Tavern",
-    "category": "Blind Draws",
-    "image": "img/blind-draws/lastcall-interior.png",
-    "caption": "The row of electronic boards at Last Call in Bradenton."
+    "title": "TDLS 2023 State Champions",
+    "category": "State Team",
+    "image": "img/state-team/tdls-states-2023.jpg",
+    "caption": "TDLS 2023 state champions."
   },
   {
     "title": "TDLS 2025 State Team",
@@ -43,111 +25,336 @@
   },
   {
     "title": "8-Ball Lounge",
-    "category": "Venues",
-    "image": "img/venues/8ball-exterior.jpg",
-    "caption": "The entrance to 8-Ball Lounge on Webber Street."
+    "category": "Blind Draws",
+    "image": "img/venues/eight-ball-boards.webp",
+    "caption": "The five steel-tip boards and scoring panels at 8-Ball Lounge.",
+    "venue": "8-ball",
+    "view": "Boards",
+    "credit": "Shared by 8-Ball Lounge · Google Maps, Oct 2026",
+    "source": "https://www.google.com/maps/search/?api=1&query=8-Ball%20Lounge%2C%203527%20Webber%20St%2C%20Sarasota%2C%20FL%2034239",
+    "cover": true
   },
   {
-    "title": "8-Ball Lounge sign",
+    "title": "American Legion Post 266",
+    "category": "Blind Draws",
+    "image": "img/venues/post-266-soft-tip.webp",
+    "caption": "Four soft-tip boards and throwing mats at American Legion Post 266.",
+    "venue": "post-266",
+    "view": "Soft tip",
+    "credit": "Shared by Tammy Blakeley in Sarasota Darts",
+    "source": "https://www.facebook.com/photo/?fbid=1776652340161153&set=g.1084653745684918",
+    "cover": true
+  },
+  {
+    "title": "Fanatics Sports Bar & Grill",
+    "category": "Blind Draws",
+    "image": "img/blind-draws/fanaticssofttip.png",
+    "caption": "Players on the soft-tip boards at Fanatics in Bradenton.",
+    "venue": "fanatics",
+    "view": "Boards",
+    "cover": true
+  },
+  {
+    "title": "Ice House Pub",
+    "category": "Blind Draws",
+    "image": "img/blind-draws/icehousepub-interior.png",
+    "caption": "Steel-tip boards at the Saturday blind draw venue in Punta Gorda.",
+    "venue": "ice-house",
+    "view": "Boards",
+    "cover": true
+  },
+  {
+    "title": "Last Call Tavern",
+    "category": "Blind Draws",
+    "image": "img/venues/last-call-boards.webp",
+    "caption": "Three soft-tip boards across from the pool tables in the front room at Last Call. Two more boards are in the back.",
+    "venue": "last-call",
+    "view": "Boards",
+    "credit": "Shared by Kelmie Bigelow · Google Maps, Dec 2026",
+    "source": "https://www.google.com/maps/search/?api=1&query=Last%20Call%20Tavern%2C%202604%20Manatee%20Ave%20E%2C%20Bradenton%2C%20FL%2034208",
+    "cover": true
+  },
+  {
+    "title": "Inside 8-Ball Lounge",
     "category": "Venues",
-    "image": "img/venues/8ball-interior.jpg",
-    "caption": "Look for the 8-Ball logo on Webber Street."
+    "image": "img/venues/eight-ball-room.webp",
+    "caption": "A view down the room past the pool tables at 8-Ball Lounge on Webber Street.",
+    "venue": "8-ball",
+    "view": "Inside",
+    "credit": "Google via Restaurantji",
+    "source": "https://www.restaurantji.com/fl/sarasota/8-ball-lounge-/gallery/#id=T0yInCW3Hh.jpg"
+  },
+  {
+    "title": "8-Ball Lounge",
+    "category": "Venues",
+    "image": "img/venues/8ball-exterior.jpg",
+    "caption": "The entrance to 8-Ball Lounge on Webber Street.",
+    "venue": "8-ball",
+    "view": "Outside"
+  },
+  {
+    "title": "The bar at 8-Ball",
+    "category": "Venues",
+    "image": "img/venues/eight-ball-bar.webp",
+    "caption": "Bar seating at 8-Ball Lounge on Webber Street.",
+    "venue": "8-ball",
+    "view": "Bar",
+    "credit": "Google via Restaurantji",
+    "source": "https://www.restaurantji.com/fl/sarasota/8-ball-lounge-/gallery/#id=45NW1JjCgs.jpg"
+  },
+  {
+    "title": "8-Ball dart area",
+    "category": "Venues",
+    "image": "img/venues/eight-ball-side.webp",
+    "caption": "A side view of the 8-Ball dart area in January 2023.",
+    "venue": "8-ball",
+    "view": "Room",
+    "credit": "Shared by Ezekiel Thomas · Google Maps, Jan 2023",
+    "source": "https://www.google.com/maps/search/?api=1&query=8-Ball%20Lounge%2C%203527%20Webber%20St%2C%20Sarasota%2C%20FL%2034239"
   },
   {
     "title": "American Legion Post 30 Exterior",
     "category": "Venues",
     "image": "img/venues/alpost30-exterior.jpg",
-    "caption": "Exterior view of American Legion Post 30."
+    "caption": "Exterior view of American Legion Post 30.",
+    "venue": "post-30",
+    "view": "Outside",
+    "cover": true,
+    "credit": "American Legion Post 30 · Google Maps, Sep 2018",
+    "source": "https://www.google.com/maps/search/?api=1&query=American%20Legion%20Post%2030%2C%204015%20N%20Lockwood%20Ridge%20Rd%2C%20Sarasota%2C%20FL%2034234"
   },
   {
     "title": "American Legion Post 30",
     "category": "Venues",
     "image": "img/venues/alpost30-interior.jpg",
-    "caption": "Views from inside and outside Sarasota Bay Post 30."
+    "caption": "Views from inside and outside Sarasota Bay Post 30.",
+    "venue": "post-30",
+    "view": "Post views"
+  },
+  {
+    "title": "Post 30 roadside sign",
+    "category": "Venues",
+    "image": "img/venues/post-30-sign.webp",
+    "caption": "Look for the Sarasota Bay Post 30 sign on North Lockwood Ridge Road.",
+    "venue": "post-30",
+    "view": "Sign",
+    "credit": "American Legion Centennial",
+    "source": "https://centennial.legion.org/florida/post30"
   },
   {
     "title": "American Legion Post 266 Exterior",
     "category": "Venues",
     "image": "img/venues/alpost266-exterior.jpg",
-    "caption": "Exterior view of American Legion Post 266."
+    "caption": "Exterior view of American Legion Post 266.",
+    "venue": "post-266",
+    "view": "Outside",
+    "credit": "American Legion Centennial",
+    "source": "https://centennial.legion.org/florida/post266"
   },
   {
     "title": "Post 266 hall",
     "category": "Venues",
     "image": "img/venues/alpost266-interior.jpg",
-    "caption": "The stage in the hall at American Legion Post 266."
+    "caption": "The stage in the hall at American Legion Post 266.",
+    "venue": "post-266",
+    "view": "Stage",
+    "credit": "Google via Loc8NearMe",
+    "source": "https://www.loc8nearme.com/florida/sarasota/american-legion-glen-peters-post-266/5711975/photos/"
+  },
+  {
+    "title": "Post 266 entrance",
+    "category": "Venues",
+    "image": "img/venues/post-266-door.webp",
+    "caption": "The double doors under the Glen Peters American Legion Post 266 sign on Richardson Road.",
+    "venue": "post-266",
+    "view": "Entrance",
+    "credit": "Shared by Annette Miller · Google Maps, Jul 2017",
+    "source": "https://www.google.com/maps/search/?api=1&query=American%20Legion%20Post%20266%2C%205201%20Richardson%20Rd%2C%20Sarasota%2C%20FL%2034232"
+  },
+  {
+    "title": "Inside Post 266",
+    "category": "Venues",
+    "image": "img/venues/post-266-bar.webp",
+    "caption": "A view along the bar at Glen Peters Post 266.",
+    "venue": "post-266",
+    "view": "Bar",
+    "credit": "Shared by Hatley Music · Google Maps, Oct 2019",
+    "source": "https://www.google.com/maps/search/?api=1&query=American%20Legion%20Post%20266%2C%205201%20Richardson%20Rd%2C%20Sarasota%2C%20FL%2034232"
   },
   {
     "title": "Coleman's Tavern Exterior",
     "category": "Venues",
     "image": "img/venues/colemans-tavern-exterior.jpg",
-    "caption": "Exterior view of Coleman's Tavern."
+    "caption": "Exterior view of Coleman's Tavern.",
+    "venue": "colemans",
+    "view": "Outside",
+    "cover": true
   },
   {
     "title": "Inside Coleman’s Tavern",
     "category": "Venues",
     "image": "img/venues/colemans-tavern-interior.jpg",
-    "caption": "The bar at Coleman’s on Fruitville Road."
+    "caption": "The bar at Coleman’s on Fruitville Road.",
+    "venue": "colemans",
+    "view": "Inside"
   },
   {
-    "title": "Fox & Swan on Webber Street",
-    "category": "Archive",
-    "image": "img/venues/foxandswan-exterior.jpg",
-    "caption": "Exterior view of Fox & Swan. Fox & Swan is no longer an active venue."
-  },
-  {
-    "title": "Webber Street players",
-    "category": "Archive",
-    "image": "img/venues/foxandswan-interior.jpg",
-    "caption": "A group photo at the boards from the Fox & Swan collection. Fox & Swan is no longer an active venue."
-  },
-  {
-    "title": "Webber Street dart night",
-    "category": "Archive",
-    "image": "img/venues/foxandswan-interior2.png",
-    "caption": "Players at the line in a photo from the Fox & Swan collection. Fox & Swan is no longer an active venue."
-  },
-  {
-    "title": "Gateway Live Exterior",
+    "title": "Inside Fanatics",
     "category": "Venues",
-    "image": "img/venues/gatewaylive-exterior.jpg",
-    "caption": "Exterior view of Gateway Live."
+    "image": "img/venues/fanatics-inside.webp",
+    "caption": "The pool table and seating area at Fanatics on Cortez Road West.",
+    "venue": "fanatics",
+    "view": "Inside",
+    "credit": "Shared by dan louis · Google Maps, Feb 2024",
+    "source": "https://www.google.com/maps/search/?api=1&query=Fanatics%20Sports%20Bar%20%26%20Grill%2C%204669%20Cortez%20Rd%20W%2C%20Bradenton%2C%20FL%2034210"
+  },
+  {
+    "title": "Fanatics storefront",
+    "category": "Venues",
+    "image": "img/venues/fanatics-exterior.webp",
+    "caption": "The entrance to Fanatics on Cortez Road West with white lettering above the doors.",
+    "venue": "fanatics",
+    "view": "Outside",
+    "credit": "Google via Restaurantji",
+    "source": "https://www.restaurantji.com/fl/bradenton/fanatics-sports-bar-and-grill-/gallery/#id=jDzPrVyjBR.jpg"
+  },
+  {
+    "title": "Fanatics entrance",
+    "category": "Venues",
+    "image": "img/venues/fanatics-sign.webp",
+    "caption": "Another view of the entrance to Fanatics, with green lettering and a flag.",
+    "venue": "fanatics",
+    "view": "Sign",
+    "credit": "Google via Restaurantji",
+    "source": "https://www.restaurantji.com/fl/bradenton/fanatics-sports-bar-and-grill-/gallery/#id=CrQ3w9Uf0O.jpg"
   },
   {
     "title": "Inside Gateway Live",
     "category": "Venues",
     "image": "img/venues/gatewaylive-interior.jpg",
-    "caption": "The bar at Gateway Live in Gulf Gate."
+    "caption": "The bar at Gateway Live in Gulf Gate.",
+    "venue": "gateway",
+    "view": "Inside",
+    "cover": true
   },
   {
-    "title": "King Seat",
-    "category": "Archive",
-    "image": "img/venues/kingseat-interior.png",
-    "caption": "Players in front of the electronic boards at King Seat."
+    "title": "Gateway Live Exterior",
+    "category": "Venues",
+    "image": "img/venues/gatewaylive-exterior.jpg",
+    "caption": "Exterior view of Gateway Live.",
+    "venue": "gateway",
+    "view": "Outside"
+  },
+  {
+    "title": "Inside Glass Bottom Tavern",
+    "category": "Venues",
+    "image": "img/venues/glass-bottom-tavern-interior.jpg",
+    "caption": "The seating area inside Glass Bottom Tavern.",
+    "venue": "glass-bottom",
+    "view": "Inside",
+    "cover": true
+  },
+  {
+    "title": "Glass Bottom Tavern",
+    "category": "Venues",
+    "image": "img/venues/glass-bottom-tavern-exterior.jpg",
+    "caption": "The entrance to Glass Bottom Tavern on Fruitville Road.",
+    "venue": "glass-bottom",
+    "view": "Outside"
+  },
+  {
+    "title": "Ice House Pub entrance",
+    "category": "Venues",
+    "image": "img/venues/ice-house-entrance.webp",
+    "caption": "The ICE sign and number 408 above the entrance in Punta Gorda.",
+    "venue": "ice-house",
+    "view": "Entrance",
+    "credit": "Punta Gorda / Englewood Beach visitor guide",
+    "source": "https://www.pureflorida.com/listings/icehouse-pub/109/"
+  },
+  {
+    "title": "Darts at Ice House Pub",
+    "category": "Venues",
+    "image": "img/venues/ice-house-players.webp",
+    "caption": "Players at the line along the steel-tip wall at Ice House Pub.",
+    "venue": "ice-house",
+    "view": "In play",
+    "credit": "Ice House Pub",
+    "source": "https://www.theicehousepub.com/darts/darts-at-the-icehouse"
+  },
+  {
+    "title": "Ice House steel-tip wall",
+    "category": "Venues",
+    "image": "img/venues/ice-house-wall.webp",
+    "caption": "Another angle on the illuminated steel-tip boards at Ice House Pub in Punta Gorda.",
+    "venue": "ice-house",
+    "view": "Wall",
+    "credit": "Ice House Pub",
+    "source": "https://www.theicehousepub.com/darts/darts-at-the-icehouse"
+  },
+  {
+    "title": "Earlier Last Call setup",
+    "category": "Venues",
+    "image": "img/blind-draws/lastcall-interior.png",
+    "caption": "An earlier arrangement of the electronic boards at Last Call in Bradenton.",
+    "venue": "last-call",
+    "view": "Earlier",
+    "credit": "Google via Restaurantji",
+    "source": "https://www.restaurantji.com/fl/bradenton/last-call-tavern-/gallery/#id=hWWMwVsebE.jpg"
+  },
+  {
+    "title": "Inside Last Call Tavern",
+    "category": "Venues",
+    "image": "img/venues/last-call-inside.webp",
+    "caption": "Pool tables and seating at Last Call Tavern in Bradenton.",
+    "venue": "last-call",
+    "view": "Inside",
+    "credit": "Google via Restaurantji",
+    "source": "https://www.restaurantji.com/fl/bradenton/last-call-tavern-/gallery/#id=OzsG87leGC.jpg"
+  },
+  {
+    "title": "Last Call entrance",
+    "category": "Venues",
+    "image": "img/venues/last-call-front.webp",
+    "caption": "Look for the white Last Call Bar & Grille sign above the doors on Manatee Avenue East.",
+    "venue": "last-call",
+    "view": "Entrance",
+    "credit": "Shared by Kelmie Bigelow · Google Maps, Dec 2026",
+    "source": "https://www.google.com/maps/search/?api=1&query=Last%20Call%20Tavern%2C%202604%20Manatee%20Ave%20E%2C%20Bradenton%2C%20FL%2034208"
   },
   {
     "title": "Legends Sports Pub Exterior",
     "category": "Venues",
     "image": "img/venues/legends-exterior.jpg",
-    "caption": "Exterior view of Legends Sports Pub."
+    "caption": "Exterior view of Legends Sports Pub.",
+    "venue": "legends",
+    "view": "Outside",
+    "cover": true
   },
   {
     "title": "Inside Legends Sports Pub",
     "category": "Venues",
     "image": "img/venues/legends-interior.jpg",
-    "caption": "The bar at Legends in Southside Village."
-  },
-  {
-    "title": "Linkster's Tap Room Exterior",
-    "category": "Venues",
-    "image": "img/venues/linksters-exterior.jpg",
-    "caption": "Exterior view of Linkster's Tap Room."
+    "caption": "The bar at Legends in Southside Village.",
+    "venue": "legends",
+    "view": "Inside"
   },
   {
     "title": "Linksters Tap Room",
     "category": "Venues",
     "image": "img/venues/linksters-interior.jpg",
-    "caption": "Two illuminated steel-tip boards in South Sarasota."
+    "caption": "Two illuminated steel-tip boards in South Sarasota.",
+    "venue": "linksters",
+    "view": "Boards",
+    "cover": true
+  },
+  {
+    "title": "Linksters Tap Room exterior",
+    "category": "Venues",
+    "image": "img/venues/linksters-exterior.jpg",
+    "caption": "Linksters Tap Room from the sidewalk.",
+    "venue": "linksters",
+    "view": "Outside"
   },
   {
     "title": "Man Cave Warehouse Exterior",
@@ -156,52 +363,133 @@
     "caption": "Exterior view of Man Cave Warehouse."
   },
   {
-    "title": "Paddy Wagon Exterior",
-    "category": "Venues",
-    "image": "img/venues/paddywagon-exterior.jpg",
-    "caption": "Exterior view of Paddy Wagon."
-  },
-  {
-    "title": "Inside PaddyWagon Irish Pub",
+    "title": "Inside PaddyWagon · Clark Road",
     "category": "Venues",
     "image": "img/venues/paddywagon-interior.jpg",
-    "caption": "An evening view of the bar on Clark Road."
+    "caption": "An evening view of the bar on Clark Road.",
+    "venue": "paddywagon",
+    "view": "Inside",
+    "cover": true
+  },
+  {
+    "title": "PaddyWagon · Clark Road sign",
+    "category": "Venues",
+    "image": "img/venues/paddywagon-exterior.jpg",
+    "caption": "The sign above the Clark Road entrance in 2017.",
+    "venue": "paddywagon",
+    "view": "Sign"
+  },
+  {
+    "title": "PaddyWagon · Clark Road entrance",
+    "category": "Venues",
+    "image": "img/venues/paddywagon-clark-entrance.webp",
+    "caption": "PaddyWagon’s brick storefront and entrance on Clark Road.",
+    "venue": "paddywagon",
+    "view": "Entrance",
+    "credit": "PaddyWagon Irish Pub",
+    "source": "https://www.paddywagonirishpub.com/locations/paddywagon-irish-pub/sarasota"
+  },
+  {
+    "title": "PaddyWagon · Fruitville boards",
+    "category": "Venues",
+    "image": "img/venues/paddywagon-fruitville.webp",
+    "caption": "Two steel-tip boards beside the pool table at PaddyWagon Fruitville Commons.",
+    "venue": "paddywagon-fruitville",
+    "view": "Boards",
+    "credit": "PaddyWagon Irish Pub",
+    "source": "https://www.paddywagonirishpub.com/fruitville-commons",
+    "cover": true
+  },
+  {
+    "title": "PaddyWagon · Fruitville entrance",
+    "category": "Venues",
+    "image": "img/venues/paddywagon-fruitville-entrance.webp",
+    "caption": "The corner entrance to PaddyWagon at Fruitville Commons.",
+    "venue": "paddywagon-fruitville",
+    "view": "Entrance",
+    "credit": "PaddyWagon Irish Pub",
+    "source": "https://www.paddywagonirishpub.com/fruitville-commons"
+  },
+  {
+    "title": "Inside PaddyWagon · Fruitville",
+    "category": "Venues",
+    "image": "img/venues/paddywagon-fruitville-boards.webp",
+    "caption": "The dartboards sit beside the pool table across from the bar at Fruitville Commons.",
+    "venue": "paddywagon-fruitville",
+    "view": "Inside",
+    "credit": "PaddyWagon Irish Pub",
+    "source": "https://www.paddywagonirishpub.com/fruitville-commons"
   },
   {
     "title": "Rendezvous Lounge Exterior",
     "category": "Venues",
     "image": "img/venues/rendezvous-exterior.jpg",
-    "caption": "Exterior view of Rendezvous Lounge."
+    "caption": "Exterior view of Rendezvous Lounge.",
+    "venue": "rendezvous",
+    "view": "Outside",
+    "cover": true
   },
   {
     "title": "Inside Rendezvous Lounge",
     "category": "Venues",
     "image": "img/venues/rendezvous-interior.jpg",
-    "caption": "The bar at Rendezvous on North Lockwood Ridge Road."
+    "caption": "The bar at Rendezvous on North Lockwood Ridge Road.",
+    "venue": "rendezvous",
+    "view": "Inside"
   },
   {
-    "title": "Shamrock Pub Exterior",
+    "title": "Inside Scullers Draft House",
     "category": "Venues",
-    "image": "img/venues/shamrock-exterior.jpg",
-    "caption": "Exterior view of Shamrock Pub."
+    "image": "img/venues/scullers-utc.webp",
+    "caption": "The bar inside Scullers Draft House at The Shoppes at UTC.",
+    "venue": "scullers",
+    "view": "Inside",
+    "credit": "UTC Sarasota",
+    "source": "https://utcsarasota.com/places/dine/scullers-draft-house/",
+    "cover": true
+  },
+  {
+    "title": "Scullers Draft House entrance",
+    "category": "Venues",
+    "image": "img/venues/scullers-entrance.webp",
+    "caption": "The corner storefront at Scullers in The Shoppes at UTC, alongside its tap list.",
+    "venue": "scullers",
+    "view": "Daytime",
+    "credit": "Scullers Draft House via PaddyWagon Irish Pub",
+    "source": "https://www.paddywagonirishpub.com/bar-locations/scullers-draft-house"
+  },
+  {
+    "title": "Scullers after dark",
+    "category": "Venues",
+    "image": "img/venues/scullers-night.webp",
+    "caption": "The illuminated corner entrance to Scullers Draft House at night.",
+    "venue": "scullers",
+    "view": "Entrance",
+    "credit": "Shared by Scullers Draft House · Google Maps, Aug 2019",
+    "source": "https://www.google.com/maps/search/?api=1&query=Scullers%20Draft%20House%2C%208217%20Tourist%20Center%20Dr%2C%20University%20Park%2C%20FL%2034201"
   },
   {
     "title": "Inside Shamrock Pub",
     "category": "Venues",
     "image": "img/venues/shamrock-interior.webp",
-    "caption": "The bar at Shamrock on Ringling Boulevard."
+    "caption": "The bar at Shamrock on Ringling Boulevard.",
+    "venue": "shamrock",
+    "view": "Inside",
+    "cover": true
   },
   {
-    "title": "TDLS 2024 State Champions",
-    "category": "State Team",
-    "image": "img/state-team/tdls-2024-state-team-champions.png",
-    "caption": "TDLS 2024 state team champions."
+    "title": "Shamrock Pub Exterior",
+    "category": "Venues",
+    "image": "img/venues/shamrock-exterior.jpg",
+    "caption": "Exterior view of Shamrock Pub.",
+    "venue": "shamrock",
+    "view": "Outside"
   },
   {
-    "title": "TDLS 2023 State Champions",
-    "category": "State Team",
-    "image": "img/state-team/tdls-states-2023.jpg",
-    "caption": "TDLS 2023 state champions."
+    "title": "8-Ball Lounge sign",
+    "category": "Logos",
+    "image": "img/venues/8ball-interior.jpg",
+    "caption": "The 8-Ball Lounge logo and Webber Street address."
   },
   {
     "title": "Dave’s Dart Shop sign",
@@ -222,21 +510,41 @@
     "caption": "TDLS State Team sponsor and local darts retailer."
   },
   {
-    "title": "Glass Bottom Tavern",
-    "category": "Venues",
-    "image": "img/venues/glass-bottom-tavern-exterior.jpg",
-    "caption": "The entrance to Glass Bottom Tavern on Fruitville Road."
-  },
-  {
-    "title": "Inside Glass Bottom Tavern",
-    "category": "Venues",
-    "image": "img/venues/glass-bottom-tavern-interior.jpg",
-    "caption": "The seating area inside Glass Bottom Tavern."
-  },
-  {
     "title": "TriYield",
     "category": "Logos",
     "image": "img/logos/triyield.png",
     "caption": "TDLS State Team sponsor based in Arcadia, Florida."
+  },
+  {
+    "title": "Fox & Swan on Webber Street",
+    "category": "Archive",
+    "image": "img/venues/foxandswan-exterior.jpg",
+    "caption": "Exterior view of Fox & Swan. Fox & Swan is no longer an active venue."
+  },
+  {
+    "title": "Webber Street players",
+    "category": "Archive",
+    "image": "img/venues/foxandswan-interior.jpg",
+    "caption": "A group photo at the boards from the Fox & Swan collection. Fox & Swan is no longer an active venue."
+  },
+  {
+    "title": "Webber Street dart night",
+    "category": "Archive",
+    "image": "img/venues/foxandswan-interior2.png",
+    "caption": "Players at the line in a photo from the Fox & Swan collection. Fox & Swan is no longer an active venue."
+  },
+  {
+    "title": "King Seat",
+    "category": "Archive",
+    "image": "img/venues/kingseat-interior.png",
+    "caption": "Players in front of the electronic boards at King Seat."
+  },
+  {
+    "title": "Last Call’s former green awning",
+    "category": "Archive",
+    "image": "img/venues/last-call-exterior.webp",
+    "caption": "The older Last Call Tavern storefront on Manatee Avenue East. The entrance now has white lettering on a dark sign.",
+    "credit": "Zomato via Restaurantji",
+    "source": "https://www.restaurantji.com/fl/bradenton/last-call-tavern-/gallery/#id=c6U80m4Ldm.jpg"
   }
 ]

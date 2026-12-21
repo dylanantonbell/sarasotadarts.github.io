@@ -3,14 +3,17 @@ const {readFileSync,readdirSync,statSync} = require('node:fs');
 const {resolve} = require('node:path');
 const assert = require('node:assert/strict');
 const {execFileSync} = require('node:child_process');
+const {runInNewContext} = require('node:vm');
 process.chdir(resolve(__dirname,'..'));
 execFileSync(process.execPath,['_src/build.cjs','--check'],{stdio:'inherit'});
 execFileSync(process.execPath,['--check','site.js']);
+execFileSync(process.execPath,['--check','league-calendar.js']);
 const {site,links,address} = require('./parts.cjs');
 const places = require('./venues.json');
 const {stores}=require('./places.cjs');
-const {events,filename}=require('./tdls.cjs');
+const {events,filename,dartConnect}=require('./tdls.cjs');
 const gallery = require('../gallery-data.json');
+const {album}=require('./photos.cjs');
 const read = file=>readFileSync(file,'utf8');
 const pages = Object.fromEntries([...Object.keys(links),'404'].map(name=>[name+'.html',read(name+'.html')]));
 const referenced = new Set(), outbound = new Set(), phoneNumbers = new Set(), maps = new Set();
@@ -57,14 +60,71 @@ for(const [page,html] of Object.entries(pages)){
   for(const image of html.matchAll(/<img\b[^>]*>/g)) assert.match(image[0],/\balt="/,`Missing alt attribute ${page}`);
 }
 for (const [page,html] of Object.entries(pages)){
-  for(const m of html.matchAll(/\s(?:href|src)="([^"]*)"/g)) check(m[1],page);
+  for(const m of html.matchAll(/\s(?:href|src|data-thumb|data-source)="([^"]*)"/g)) check(m[1],page);
   for(const m of html.matchAll(/<meta [^>]*content="(https:[^"]+)"/g)) check(m[1],page);
   for(const m of html.matchAll(/\ssrcset="([^"]+)"/g)) for (const candidate of m[1].split(','))check(candidate.trim().split(/\s+/)[0],page);
   if(page!=='404.html') {
     const url=site+(page==='index.html'?'':page);
     assert.ok(html.includes(`rel="canonical" href="${url}"`));
     assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc>`),`Absent in sitemap ${page}`);
-  }
+    assert.ok(html.includes(`property="og:url" content="${url}"`));
+    assert.ok(html.includes(`property="og:image" content="${site}img/sarasota-darts-share.jpg"`));
+    assert.ok(html.includes('rel="icon" href="favicon-96x96.png"'));
+    assert.ok(html.includes('rel="manifest" href="site.webmanifest"'));
+    const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1]||'{}');
+    assert.equal(schema['@context'],'https://schema.org',page);
+    const graph=schema['@graph'];
+    const entry=graph.find(item=>item['@id']===url+'#webpage');
+    assert.equal(entry?.url,url,page);
+    if(entry.primaryImageOfPage)check(entry.primaryImageOfPage.url,page);
+    if(page==='index.html'){
+      assert.equal(graph.find(item=>item['@type']==='WebSite')?.url,site);
+      const logo=graph.find(item=>item['@type']==='Organization')?.logo;
+      assert.equal(logo?.url,site+'img/logos/sarasota-darts.png');
+      check(logo.url,page);
+    }else{
+      assert.deepEqual(entry.breadcrumb.itemListElement.map(row=>row.item),[site,url]);
+    }
+    if(page==='bars.html'){
+      const list=entry.mainEntity;
+      assert.equal(list.numberOfItems,places.length);
+      assert.equal(list.itemListElement.length,places.length);
+      for(const place of places) {
+        const row=list.itemListElement.find(row=>row.item.url===url+'#'+place.id)?.item;
+        assert.equal(row?.name,place.name);
+        assert.equal(row.address.streetAddress,place.street);
+        assert.equal(row.address.postalCode,place.zip);
+        assert.equal(row.image,site+album(place)[0].image);
+        check(row.url,page);
+        check(row.image,page);
+      }
+    }
+  }else assert.ok(html.includes('name="robots" content="noindex"'));
+}
+function checkPng(buffer,size) {
+  assert.equal(buffer.toString('hex',0,8),'89504e470d0a1a0a');
+  assert.deepEqual([buffer.readUInt32BE(16),buffer.readUInt32BE(20)],[size,size]);
+}
+const manifest=JSON.parse(read('site.webmanifest'));
+assert.equal(manifest.start_url,'/');
+assert.deepEqual(manifest.icons.map(entry=>entry.sizes).sort(),['192x192','512x512']);
+for(const item of manifest.icons) {
+  check(item.src,'site.webmanifest');
+  checkPng(readFileSync(item.src.slice(1)),parseInt(item.sizes,10));
+}
+checkPng(readFileSync('favicon-96x96.png'),96);
+checkPng(readFileSync('apple-touch-icon.png'),180);
+const favicon=readFileSync('favicon.ico');
+const sizes=[16,24,32,48,64,128,256];
+assert.equal(favicon.readUInt16LE(2),1);
+assert.equal(favicon.readUInt16LE(4),sizes.length);
+for(const [i,size] of sizes.entries()){
+  const record=6+16*i;
+  const offset=favicon.readUInt32LE(record+12);
+  const length=favicon.readUInt32LE(record+8);
+  assert.equal(favicon[record]||256,size);
+  assert.ok(offset+length<=favicon.length);
+  checkPng(favicon.subarray(offset,offset+length),size);
 }
 for(const match of read('style.css').matchAll(/url\(['"]?([^'")]+)['"]?\)/g))check(match[1],'style.css');
 for(const match of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g))check(match[1],'sitemap.xml');
@@ -77,7 +137,15 @@ for(const p of [...places,...stores]){
 for(const p of places) {
   assert.match(p.id,/^[a-z0-9-]+$/);
   assert.ok(ids['bars.html'].has(p.id),p.name);
-  assert.ok(p.photo || (p.preview && p.credit && p.source),`Missing photo or source for ${p.name}`);
+  const images=album(p);
+  assert.equal(images.filter(item=>item.cover).length,1,`Choose one cover for ${p.name}`);
+  assert.equal(new Set(images.map(item=>item.image)).size,images.length,`Repeated photo at ${p.name}`);
+  for(const page of ['bars.html',...(p.draw?['blinddraws.html']:[])]) {
+    const block=pages[page].split(`<article id="${p.id}"`)[1]?.split('</article>')[0];
+    assert.ok(block?.includes('data-album='),`Missing album for ${p.name} in ${page}`);
+    assert.equal((block.match(/ data-photo\b/g)||[]).length,images.length);
+    for(const image of images)assert.ok(block.includes(`href="${image.image}"`),`Missing ${image.image} on ${page}`);
+  }
   assert.ok(p.soft||p.steel,`No board count for ${p.name}`);
   for(const t of ['steel','soft']) if(t in p)assert.ok(Number.isInteger(p[t])&&p[t]>0);
   if(p.draw) {
@@ -87,10 +155,44 @@ for(const p of places) {
     assert.ok(p.draw.frequency && p.draw.detail,`Missing draw description for ${p.name}`);
   }
 }
+assert.equal(new Set(gallery.map(item=>item.image)).size,gallery.length,'Repeated image in gallery');
 for(const item of gallery) {
   assert.ok(item.title && item.category && item.caption);
+  if(item.venue)assert.ok(item.view && places.some(p=>p.id===item.venue),`Missing view or venue for ${item.title}`);
+  if(item.source)assert.ok(item.credit && item.source.startsWith('https://'),`Missing credit or secure source for ${item.title}`);
   check(item.image,'gallery.html');
   assert.ok(pages['gallery.html'].includes(`href="${item.image}"`));
+}
+for(const id of ['tdls','mdls']){
+  assert.ok(pages['leagues.html'].includes(`data-league="${id}" href="${dartConnect[id]}"`));
+  assert.ok(!new URL(dartConnect[id]).pathname.match(/\/\d+\/?$/),'Main link should follow the active season');
+}
+assert.doesNotMatch(pages['leagues.html'],/<iframe\b/,'Only load DartConnect when requested');
+for(const page of ['leagues.html','contact.html']) {
+  assert.ok(ids[page].has('fda'));
+  for(const path of ['','orgs.html','bylaws.html'])assert.ok(pages[page].includes(`href="https://www.floridadarts.org/${path}"`));
+}
+const dates=require('../league-calendar.js');
+check('league-dates.json','index.html');
+for(const page of ['index.html','leagues.html']){
+  const data=JSON.parse(pages[page].match(/<script type="application\/json" id="date-data">([^<]+)<\/script>/)[1]);
+  assert.deepEqual(data.events,JSON.parse(JSON.stringify(events)));
+  assert.deepEqual(data.book.venues.map(p=>p.id),places.map(p=>p.id));
+}
+const example={league:'MDLS',id:'2027-july',title:'Summer & fall <teams>',short:'Opening night',start:'2027-07-12T19:30',detail:'See your captain.',venue:'post-266'};
+const [summer]=dates.prepare([example],places);
+assert.equal(summer.start,'2027-07-12T19:30:00-04:00');
+assert.equal(dates.heading([summer]),'MDLS dates');
+assert.equal(dates.heading([summer,{league:'TDLS'}]),'League dates');
+const book=JSON.parse(pages['leagues.html'].match(/<script type="application\/json" id="date-data">([^<]+)<\/script>/)[1]).book;
+const preview=dates.rows([summer],book);
+assert.ok(preview.includes('Summer &amp; fall &lt;teams&gt;'));
+assert.ok(preview.includes('bars.html#post-266'));
+assert.ok(preview.includes('mdls-2027-july.ics'));
+assert.ok(dates.calendarFile(summer,book).includes('DTSTART:20270712T233000Z'));
+assert.throws(()=>dates.prepare([example,example],places));
+for(const change of [{start:'2027-02-29T12:00'},{start:'2027-03-14T02:30'},{start:'2027-11-07T01:30'},{venue:'unknown'},{id:'id /?'},{league:'unknown'}]){
+  assert.throws(()=>dates.prepare([{...example,...change}],places));
 }
 for (const event of events) {
   assert.ok(ids['leagues.html'].has(event.id));
@@ -108,7 +210,53 @@ for (const event of events) {
   if(event.venue)assert.ok(unwrapped.includes(places.find(p=>p.id===event.venue).street));
   for (const match of unwrapped.matchAll(/^URL:([^\r\n]+)/gm))check(match[1],filename(event));
 }
-console.log(`${events.length} calendar downloads checked in Sarasota local time.`);
+// Exercise the actual browser script across local midnights, tab suspension
+// and the spring clock change. The sample dates are independent of live events.
+function checkExpiry(){
+  let instant=Date.parse('2027-01-10T04:59:59.000Z'),pending;
+  const rows=['2027-01-09','2027-01-12'].map(until=>({dataset:{until}}));
+  const calendar={querySelectorAll:()=>rows},after={hidden:true};
+  const noop=()=>{},listeners={};
+  const empty={addEventListener:noop,querySelector:()=>empty};
+  const toggle={addEventListener:noop,closest:()=>empty,setAttribute:noop};
+  const selectors={'.menu-toggle':toggle,'[data-calendar]':calendar,'[data-after-calendar]':after};
+  const document={
+    hidden:false,querySelector:key=>selectors[key]||null,
+    addEventListener:(event,callback)=>{listeners[event]=callback}
+  };
+  const zone={
+    document,window:{addEventListener:noop},matchMedia:()=>empty,location:{protocol:'file:'},
+    Date:class extends Date {
+      constructor(...args){super(...(args.length?args:[instant]))}
+      static now(){return instant}
+    },
+    setTimeout:(callback,delay)=>{pending={callback,delay};return 1},
+    clearTimeout:()=>{pending=undefined}
+  };
+  runInNewContext(read('site.js'),zone);
+  assert.deepEqual(rows.map(e=>e.hidden),[false,false]);
+  assert.equal(after.hidden,true);
+  assert.ok(pending.delay>=1000 && pending.delay<2000);
+  instant+=pending.delay;
+  pending.callback();
+  assert.deepEqual(rows.map(e=>e.hidden),[true,false]);
+  assert.equal(calendar.hidden,false);
+  document.hidden=true;
+  listeners.visibilitychange();
+  assert.equal(pending,undefined);
+  instant=Date.parse('2027-01-13T05:00:00Z');
+  document.hidden=false;
+  listeners.visibilitychange();
+  assert.deepEqual(rows.map(e=>e.hidden),[true,true]);
+  assert.equal(calendar.hidden,true);
+  assert.equal(after.hidden,false);
+  assert.equal(pending,undefined);
+  rows[1].dataset.until='2027-03-14';
+  assert.equal(zone.showLeagueDates(new Date('2027-03-15T03:59:59Z')),true);
+  assert.equal(zone.showLeagueDates(new Date('2027-03-15T04:00:00Z')),false);
+}
+checkExpiry();
+console.log(`${events.length} calendar downloads, Sarasota date expiry, search data and site icons checked.`);
 const total=t=>places.reduce((n,p)=>n+(p[t]||0),0);
 console.log(`${places.length} venues, ${total('steel')} steel, ${total('soft')} soft, ${places.filter(p=>p.draw).length} draws, ${gallery.length} gallery entries.`);
 console.log(`${referenced.size} local files, ${anchors} internal fragment references, ${maps.size} directions, ${phoneNumbers.size} phone links. No missing targets.`);

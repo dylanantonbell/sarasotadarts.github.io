@@ -1,24 +1,48 @@
 const {group,icon,esc,img,thumb,address,directions,phone,intro,groupLink,banner} = require('./parts.cjs');
 const {stores,sponsors} = require('./places.cjs');
-const {lightbox} = require('./play.cjs');
-const photos = require('../gallery-data.json');
+const {photos,photoAttrs,lightbox} = require('./photos.cjs');
 const table = require('./standings.json');
 const {calendar,dartConnect} = require('./tdls.cjs');
-const championships = 'https://www.floridadarts.org/rules/4_state_team_results.pdf';
+const fda = 'https://www.floridadarts.org/';
+const championships = fda+'rules/4_state_team_results.pdf';
 const categories = ['State Team','TDLS Teams','MDLS Teams','Blind Draws','Venues','Logos','Archive'];
 const slug = category => category.toLowerCase().replaceAll(' ','-');
 
+function leagueChannel(league,day) {
+  return `<a class="league-channel" data-league="${league}" href="${dartConnect[league]}">
+    ${icon('calendar')}<span><strong>${league.toUpperCase()} · ${day}</strong><span>View on DartConnect</span></span>${icon('arrow')}
+  </a>`;
+}
+
 function standings() {
-  return `<section id="standings" class="standings">
-    <div class="section-heading">
-      <h2>TDLS on DartConnect</h2>
-      <a class="text-link" href="${dartConnect.tdls}">All TDLS seasons ${icon('out')}</a>
+  return `<section id="standings" class="standings" aria-labelledby="dc-title">
+    <div class="section-heading"><h2 id="dc-title">Schedules &amp; standings</h2></div>
+    <p>Choose a league, then select <strong>Season Schedule</strong> on DartConnect for match times and venues. Between seasons, you can browse past results.</p>
+    <div class="channel-links">
+      ${leagueChannel('tdls','Tuesdays')}
+      ${leagueChannel('mdls','Mondays')}
     </div>
-    <p>Find your next venue, check scores or follow the standings. For the newest season, open the <a href="${dartConnect.tdls}">TDLS league page</a>.</p>
-    <div class="season-links">
-      <h3>${esc(dartConnect.season)}</h3>
-      <div>${dartConnect.links.map(([label,url])=>`<a class="text-link" href="${esc(url)}">${label} ${icon('out')}</a>`).join('\n        ')}</div>
-    </div>
+    <p class="community-events">${icon('fb')}<span>You don’t have to play in a league to join our parties. <a href="${group}">See community events on Facebook</a>.</span></p>
+    <dialog id="league-viewer" aria-labelledby="channel-title">
+      <div class="channel-head">
+        <strong id="channel-title"></strong>
+        <a class="text-link" target="_blank" rel="noopener noreferrer">Open in new tab ${icon('out')}</a>
+        <button type="button" aria-label="Close DartConnect" autofocus>${icon('close')}</button>
+      </div>
+      <p class="channel-help">If DartConnect asks you to sign in, choose <strong>Close Window</strong> to see the public league page.</p>
+      <div class="channel-frame"></div>
+    </dialog>
+  </section>`;
+}
+
+function leagueArchive(){
+  return `<section class="league-history" aria-label="TDLS season archive" data-nosnippet>
+    <details class="archive" data-season-links>
+      <summary>TDLS · ${esc(dartConnect.season)} schedule, results &amp; stats</summary>
+      <div class="season-links">
+        <div>${dartConnect.links.map(([label,url])=>`<a class="text-link" href="${esc(url)}">${label} ${icon('out')}</a>`).join('\n        ')}</div>
+      </div>
+    </details>
     <details class="archive">
     <summary>${esc(table.season)} standings · Snapshot from ${esc(table.asOf)}</summary>
     <p>Division averages &nbsp; <strong>${table.average01}</strong> ’01 &nbsp; <strong>${table.averageCricket}</strong> Cricket</p>
@@ -35,10 +59,25 @@ function standings() {
     </details>
   </section>`;
 }
+function association() {
+  return `<section id="fda" class="association" aria-labelledby="fda-title">
+    <a class="association-logo" href="${fda}">${img('logos/florida-dart-association.webp','Florida Dart Association home','width="290" height="320"')}</a>
+    <div>
+      <h2 id="fda-title">Florida Dart Association</h2>
+      <p>The Florida Dart Association (FDA) approves and sanctions both Sarasota steel-tip leagues, <strong>TDLS</strong> and <strong>MDLS</strong>, each year.</p>
+      <div class="actions">
+        <a class="text-link" href="${fda}bylaws.html">Rules &amp; bylaws ${icon('out')}</a>
+        <a class="text-link" href="${fda}orgs.html">Member leagues ${icon('out')}</a>
+        <a class="text-link" href="${fda}">FDA website ${icon('out')}</a>
+      </div>
+    </div>
+  </section>`;
+}
 function leagues() {
   return `${intro('Local leagues','Looking for a team or a chance to sub? Post in the <a href="'+group+'">Sarasota Darts Facebook group</a> with the nights you can play and your preferred board type.', 'League nights')}
 <div class="wrap block leagues">
   ${calendar()}
+  ${standings()}
   <div class="grid-three leagues-grid">
     <section id="tdls" class="league">
       ${img('state-team/tdls-2024-state-team-champions.png','The TDLS team with their 2024 state championship trophies')}
@@ -46,7 +85,7 @@ function leagues() {
       <h2>Tuesday Dart League of Sarasota</h2>
       <p>TDLS is a traveling league. Matches usually start at <strong>7:30 PM</strong> on Tuesdays. Ask <strong>Dylan Bell</strong>, <strong>Tammie Church</strong> or <strong>Mark Adams</strong> about playing or subbing.</p>
       ${groupLink('Contact TDLS','text-link')}
-      <a class="text-link" href="#standings">Schedule &amp; standings ${icon('arrow')}</a>
+      <a class="text-link" href="${dartConnect.tdls}">TDLS on DartConnect ${icon('out')}</a>
       <a class="text-link" href="docs/tdls-bylaws-2024.docx" download>${icon('download')} TDLS bylaws (DOCX)</a>
     </section>
     <section id="mdls" class="league">
@@ -68,14 +107,15 @@ function leagues() {
       <a class="text-link" href="blinddraws.html?type=soft">Soft-tip draws ${icon('arrow')}</a>
     </section>
   </div>
-  ${standings()}
+  ${association()}
+  ${leagueArchive()}
   <section class="history" id="state-team">
     <div>
       <p class="eyebrow">Florida Dart Association</p>
       <h2>Eight state titles</h2>
       <p>The Tuesday Dart League of Sarasota won the Florida State Team Championship in <strong>2010, 2011, 2014, 2015, 2016, 2018, 2023 and 2024.</strong></p>
       <p>Both Sarasota leagues competed in 2026. TDLS placed 24th with 200 points and MDLS placed 26th with 151 points.</p>
-      <div class="actions"><a class="text-link" href="${championships}">State results (PDF) ${icon('out')}</a><a class="text-link" href="gallery.html#state-team">Team photos ${icon('arrow')}</a></div>
+      <div class="actions"><a class="text-link" href="${championships}">State results (PDF) ${icon('out')}</a><a class="text-link" href="${fda}rules/4_state_team.pdf">State Team rules (PDF) ${icon('out')}</a><a class="text-link" href="gallery.html#state-team">Team photos ${icon('arrow')}</a></div>
     </div>
     <a class="frame" href="gallery.html#state-team">${img('state-team/tdls-states-2023.jpg','2023 TDLS State Team champions with their awards')}<span>2023 TDLS State Champions</span></a>
   </section>
@@ -121,7 +161,7 @@ function shops() {
 ${banner('Playing in Punta Gorda?', 'Ice House Pub also has a dart shop inside. Call the pub to check shop hours before making a trip.', '<a class="btn primary" href="bars.html#ice-house">Ice House Pub '+icon('arrow')+'</a>')}`;
 }
 function photoCard(item) {
-  return `<a class="photo-card" href="${esc(item.image)}" data-photo data-caption="${esc(item.caption)}"><span class="photo-window"><img src="${esc(thumb(item.image))}" alt="" loading="lazy" decoding="async">${icon('expand')}</span><span>${esc(item.title)}</span></a>`;
+  return `<a class="photo-card" ${photoAttrs(item)}><span class="photo-window"><img src="${esc(thumb(item.image))}" alt="" loading="lazy" decoding="async">${icon('expand')}</span><span class="photo-title">${esc(item.title)}</span><small${item.credit?'':' hidden'}>${esc(item.credit||'')}</small></a>`;
 }
 function officers() {
   return `<dl class="officers">
@@ -170,6 +210,7 @@ function contact() {
       </ul>
     </div>
   </section>
+  ${association()}
   <section class="about">
     <h2>About the site</h2>
     <p>Dylan Bell, TDLS President, created and maintains Sarasota Darts to help players find local leagues, venues, events and shops. The site also shares team photos and tournament results.</p>
