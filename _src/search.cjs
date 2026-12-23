@@ -1,4 +1,5 @@
 const venues=require('./venues.json');
+const coordinates=require('./locations.cjs');
 const photos=require('../gallery-data.json');
 
 function searchData({key,title,desc,url,site,group,links}) {
@@ -28,7 +29,7 @@ function searchData({key,title,desc,url,site,group,links}) {
     ]};
   }
   const primary={
-    index:'img/bullseye.webp',
+    index:'img/bullseye.webp',learn:'img/venues/ice-house-players.webp',events:'img/blind-draws/fanaticssofttip.png',
     bars:photos.find(p=>p.venue==='post-266' && p.cover)?.image,
     blinddraws:photos.find(p=>p.venue==='ice-house' && p.cover)?.image,
     leagues:'img/state-team/tdls-2024-state-team-champions.png',
@@ -44,6 +45,7 @@ function searchData({key,title,desc,url,site,group,links}) {
         return {
           '@type':'ListItem',position:i+1,item:{
             '@type':'Place',name:p.name,url:url+'#'+p.id,telephone:'+1'+p.phone.replaceAll('-',''),
+            geo:{'@type':'GeoCoordinates',latitude:coordinates[p.id][0],longitude:coordinates[p.id][1]},
             description:`${boards} dartboards.`,image:site+photos.find(img=>img.venue===p.id&&img.cover).image,
             address:{'@type':'PostalAddress',streetAddress:p.street,addressLocality:p.city,addressRegion:'FL',postalCode:p.zip,addressCountry:'US'}
           }

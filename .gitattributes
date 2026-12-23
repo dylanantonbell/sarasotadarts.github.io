@@ -2,3 +2,5 @@
 *.ics -text whitespace=cr-at-eol
 # Preserve the byte offsets in PDF cross-reference tables.
 *.pdf binary
+# Preserve the upstream Leaflet distribution bytes and license.
+vendor/leaflet/* -text -diff

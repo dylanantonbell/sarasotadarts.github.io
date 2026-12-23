@@ -9,6 +9,9 @@ The site runs on GitHub Pages. The HTML and sitemap are generated locally. Use N
 | To change | Edit |
 | --- | --- |
 | Venue, board count, address, phone or draw | [`_src/venues.json`](_src/venues.json) |
+| Map coordinates and pin interactions | [`_src/locations.cjs`](_src/locations.cjs) and [`venue-map.js`](venue-map.js) |
+| Beginner’s guide and player resources | [`_src/learn.cjs`](_src/learn.cjs) |
+| Event calendar, organizer instructions and seven-day homepage list | [`_src/schedule.cjs`](_src/schedule.cjs) and [`events.js`](events.js) |
 | Shops and TDLS State Team sponsors | [`_src/places.cjs`](_src/places.cjs) |
 | TDLS standings and snapshot date | [`_src/standings.json`](_src/standings.json) |
 | Confirmed TDLS or MDLS parties, opening nights and other notices | [`league-dates.json`](league-dates.json) |
@@ -46,6 +49,20 @@ The checker verifies page generation, JavaScript syntax, local files and fragmen
 - Use the [Sarasota Darts group](https://www.facebook.com/groups/1084653745684918/) for announcements and contact. Publish personal contact details only with permission. When updating results, include the season and the date of the standings.
 
 ## Schedules and announcements
+
+### Posting a blind draw or tournament
+
+1. Ask the organizer to send their public name and venue to a [Facebook group](https://www.facebook.com/groups/1084653745684918/) admin privately. There is no automatic approval email.
+2. The owner opens [Organizer access](https://sarasota-darts-events.immenselarch16.chatgpt.site/admin) on a phone or computer, signs in with the owner’s ChatGPT account, and selects the host’s venues. Allow a custom address only for a host who needs it.
+3. Choose **Create private link**, copy it immediately and send it to that host privately. Anyone who has it can edit that organizer’s events. **Replace link** invalidates an old link and preserves dates. **Revoke access** disables posting and hides that host’s listings.
+4. The host opens their saved link, picks a date, previews the listing and publishes it. **Copy to new date** is a shortcut for the next confirmed draw. Recheck the pot totals each time. Hosts can also edit, cancel and reopen dates. They need neither a GitHub account nor a ChatGPT account.
+5. Share the public [calendar](https://www.sarasotadarts.com/events.html) or a public event link. Keep organizer links out of group posts, screenshots, and this repository. An imported calendar file is a snapshot, so check the site again on the day.
+
+GitHub Pages reads the organizer service’s public events and combines them with league announcements. The separate Sarasota Darts organizer project handles access, validation and storage. Keep the venue IDs in its `app/venues.json` synchronized with this directory. To change the service URL, edit the portal URL in `_src/schedule.cjs` and update the owner guide.
+
+The homepage covers today through the next six dates in Sarasota time, with up to four listings and a link to the rest. Events stay up through the end of their local date. A cancellation remains visible until then. Typical draw nights are reference information only. The site never infers a confirmed date from a recurring schedule.
+
+### League announcements
 
 The [TDLS](https://tv.dartconnect.com/league/TuesDLS) and [MDLS](https://tv.dartconnect.com/league/MDLS) buttons open the leagues’ current public DartConnect channels on demand. The links work across seasons. Look for **Season Schedule** once the league publishes it. An empty channel between seasons is normal. The Fall 2026 direct links and standings snapshot are in the archive. No league credentials belong in the repository.
 
@@ -100,3 +117,4 @@ node -p "require('node:crypto').createHash('sha256').update(JSON.stringify(requi
 - [Man Cave Warehouse](https://www.themancavewarehouse.com/) and [TriYield](https://www.triyield.com/) sponsor the TDLS State Team. Business logos belong to their respective owners.
 - The homepage dart close-up is an AI-generated illustration. The venue and team photos show actual locations and players.
 - Barlow Condensed and DM Sans are served locally under the [Barlow](fonts/Barlow-OFL.txt) and [DM Sans](fonts/DM-OFL.txt) open font licenses.
+- The optional map uses [Leaflet 1.9.4](vendor/leaflet/LICENSE) with [OpenStreetMap](https://www.openstreetmap.org/copyright) tiles. The directory and directions remain usable without tiles. Pin positions are approximate, based on county address records, Census street matches and local address references. Check the street and unit number before moving a pin.

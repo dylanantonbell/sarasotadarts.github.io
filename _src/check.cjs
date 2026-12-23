@@ -6,8 +6,7 @@ const {execFileSync} = require('node:child_process');
 const {runInNewContext} = require('node:vm');
 process.chdir(resolve(__dirname,'..'));
 execFileSync(process.execPath,['_src/build.cjs','--check'],{stdio:'inherit'});
-execFileSync(process.execPath,['--check','site.js']);
-execFileSync(process.execPath,['--check','league-calendar.js']);
+for(const script of ['site.js','league-calendar.js','events.js','venue-map.js'])execFileSync(process.execPath,['--check',script]);
 const {site,links,address} = require('./parts.cjs');
 const places = require('./venues.json');
 const {stores}=require('./places.cjs');
@@ -192,6 +191,77 @@ for(const page of ['leagues.html','contact.html']) {
   for(const path of ['','orgs.html','bylaws.html'])assert.ok(pages[page].includes(`href="https://www.floridadarts.org/${path}"`));
 }
 const dates=require('../league-calendar.js');
+const schedule=require('../events.js');
+const points=require('./locations.cjs');
+assert.deepEqual(Object.keys(points).sort(),places.map(p=>p.id).sort());
+assert.equal(new Set(Object.values(points).map(String)).size,places.length);
+for(const [id,[lat,lng]] of Object.entries(points)){
+  assert.ok(lat>26.8&&lat<27.65&&lng>-82.8&&lng<-81.9,'Check the pin location for '+id);
+  assert.ok(pages['bars.html'].includes('id="'+id+'" class="venue-row" data-point="'+lat+','+lng+'"'));
+}
+for(const [ext,expected] of Object.entries({
+  css:'p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=',js:'20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='
+})){
+  const contents=readFileSync('vendor/leaflet/leaflet.'+ext);
+  assert.equal(require('node:crypto').createHash('sha256').update(contents).digest('base64'),expected,'Verify the Leaflet distribution against leafletjs.com');
+}
+function checkPublicCalendar(){
+  const books=['index','events','blinddraws'].map(page=>{
+    const html=pages[page+'.html'];
+    assert.doesNotMatch(html,/#key=|localhost|127\.0\.0\.1/);
+    const book=JSON.parse(html.match(/<script type="application\/json" id="schedule-data">([^<]+)<\/script>/)[1]);
+    assert.deepEqual(book.venues.map(v=>v.id),places.map(p=>p.id));
+    assert.equal(book.site,site);
+    assert.ok(book.portal.startsWith('https://')&&book.portal.endsWith('/'));
+    return book;
+  });
+  const calendar=books[1];
+  assert.ok(books.every(b=>b.portal===calendar.portal));
+  assert.deepEqual(calendar.events,JSON.parse(JSON.stringify(events)));
+  assert.equal(schedule.day(new Date('2027-01-01T04:59:59Z')),'2026-12-31');
+  assert.equal(schedule.day(new Date('2027-01-01T05:00:00Z')),'2027-01-01');
+  assert.equal(schedule.weekEnd('2026-12-27'),'2027-01-02');
+  assert.equal(schedule.weekEnd('2027-03-11'),'2027-03-17');
+  assert.equal(schedule.weekEnd('2027-11-05'),'2027-11-11');
+  const data={kind:'Blind draw',title:'',date:'2027-03-14',signup:'19:30',time:'20:00',board:'Steel tip',venue:'8-ball',fee:'10',unit:'per person',
+    pots:[{kind:'Super Shoot',pot:'250',ticket:'2',deal:'3 for $5'},{kind:'High out',pot:'',ticket:'1',deal:''}],
+    age:'21+',access:'Ask the venue',smoking:'Ask the venue',notes:'Bring darts, flights; check in.'};
+  const item={id:'b74d5261-b4aa-496b-8e00-382a200f0caa',host:'Test host',status:'scheduled',updated:'2027-03-12T16:01:07Z',data};
+  const make=details=>schedule.fromHost({...item,data:{...data,...details}},calendar.venues);
+  const draw=make({});
+  assert.equal(draw.location.name,places.find(p=>p.id===data.venue).name);
+  assert.equal(draw.start,'2027-03-14T20:00:00-04:00');
+  assert.equal(draw.fee,'Entry $10 per person');
+  assert.deepEqual(draw.facts.slice(0,4),['Sign-up 7:30 PM',draw.fee,'Super Shoot · $250 pot · $2 per ticket · 3 for $5','High out · $1 buy-in']);
+  assert.ok(!draw.facts.includes('Ask the venue'));
+  assert.ok(schedule.dateText(draw.start,true).includes('2027'));
+  assert.equal(make({fee:'0'}).fee,'Free entry');
+  assert.throws(()=>make({time:'02:30'}));
+  assert.throws(()=>make({venue:'other'}));
+  assert.throws(()=>schedule.fromHost({...item,id:'invalid'},calendar.venues));
+  const custom=make({venue:'other',name:'Community hall',address:'123 Main St, Sarasota, FL'});
+  assert.equal(new URL(custom.location.map).searchParams.get('destination'),custom.location.address);
+  const cancelled=schedule.fromHost({...item,status:'cancelled'},calendar.venues);
+  assert.ok(cancelled.cancelled);
+  assert.deepEqual(schedule.filter([cancelled],'2027-03-14','week'),[cancelled]);
+  const last=make({date:'2027-03-20',board:'Soft tip'});
+  const next=make({date:'2027-03-21',kind:'Tournament'});
+  const old=make({date:'2027-03-13'});
+  const mix=[last,old,next,draw];
+  assert.deepEqual(schedule.filter(mix,'2027-03-14','week'),[draw,last]);
+  assert.deepEqual(schedule.filter(mix,'2027-03-14','calendar'),[draw,last,next]);
+  assert.deepEqual(schedule.filter(mix,'2027-03-14','draws','steel'),[draw]);
+  assert.deepEqual(schedule.filter(mix,'2027-03-14','draws','soft'),[last]);
+  const ics=schedule.calendar(draw,calendar);
+  assert.ok(ics.includes('DTSTART:20270315T000000Z'));
+  assert.ok(ics.split('\r\n').every(s=>Buffer.byteLength(s)<=75));
+  const unfolded=ics.replaceAll('\r\n ','');
+  assert.ok(unfolded.includes('Bring darts\\, flights\\; check in.'));
+  assert.ok(unfolded.includes('URL:'+site+'events.html#event-'+item.id));
+  assert.ok(!unfolded.includes(calendar.portal));
+}
+checkPublicCalendar();
+console.log('Map pins, local dates, host listings, filters, cancellations and calendar files checked.');
 check('league-dates.json','index.html');
 for(const page of ['index.html','leagues.html']){
   const data=JSON.parse(pages[page].match(/<script type="application\/json" id="date-data">([^<]+)<\/script>/)[1]);
@@ -267,6 +337,10 @@ function checkInteractions(){
     assert.equal(row.draw,venue.draw?.type||'');
     assert.ok(match(venue.name,'all',false)(row),venue.name);
     assert.equal(match('blind draws','all',false)(row),!!venue.draw,venue.name);
+    for(const word of ['smoke-free','no smoking','nonsmoking','non-smoking']){
+      assert.equal(match(word,'all',false)(row),['post-266','linksters'].includes(venue.id),venue.name);
+    }
+    assert.equal(match('indoor smoking','all',false)(row),['post-30','rendezvous','fanatics'].includes(venue.id),venue.name);
     assert.equal(match('','both',false)(row),!!(venue.steel&&venue.soft),venue.name);
     for(const type of ['steel','soft']){
       assert.equal(match(type+' tip','all',false)(row),!!venue[type],venue.name);

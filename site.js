@@ -56,6 +56,8 @@ function setupLeagueDates() {
       downloads.forEach(url=>URL.revokeObjectURL(url));
       downloads=urls;
       last=key;
+      source.textContent=JSON.stringify({book,events:next});
+      source.dispatchEvent(new CustomEvent('dateschange',{detail:next}));
       watchLeagueDates();
       if(full && location.hash && !window.scrollY)document.getElementById(location.hash.slice(1))?.scrollIntoView();
     } catch {
@@ -156,6 +158,8 @@ function normalizeVenue(value) {
 // when a player asks for draws or searches by draw night.
 function venueFilter(query,type,drawOnly) {
   const words=normalizeVenue(query)
+    .replace(/\b(?:(?:no|non) ?smoking|smoke ?free)\b/g,'smokefree')
+    .replace(/\b(?:indoor smoking|smoking (?:allowed|indoors))\b/g,'smoking')
     .replace(/\b(steel|soft) *tips?\b/g,'$1')
     .replace(/\bbristle\b/g,'steel').replace(/\belectronic\b/g,'soft')
     .replace(/\b(?:blind *)?draws?\b/g,'draw').replace(/\b(friday|saturday)s\b/g,'$1')
@@ -208,6 +212,7 @@ function setupFilters() {
       clear.hidden = !query.value && !city.value && !draw.checked && type === 'all';
       empty.hidden = visible>0;
     }
+    controls.dispatchEvent(new CustomEvent('resultschange',{detail:{type}}));
     // Shareable URLs, without adding a history entry on each keystroke.
     if(writeURL && location.protocol !== 'file:') {
       const url = new URL(location.href);

@@ -93,6 +93,6 @@ const leagueCalendar=(()=>{
         </article>`;
     }).join('\n      ');
   }
-  return {prepare,filename,calendarFile,heading,strip,rows};
+  return {prepare,filename,calendarFile,heading,strip,rows,localStart,fold,icsEscape,utc};
 })();
 if(typeof module!=='undefined')module.exports=leagueCalendar;

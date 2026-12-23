@@ -105,6 +105,7 @@ function leagues() {
       ${groupLink('Ask about soft tip','text-link')}
       <a class="text-link" href="bars.html?type=soft">Soft-tip venues ${icon('arrow')}</a>
       <a class="text-link" href="blinddraws.html?type=soft">Soft-tip draws ${icon('arrow')}</a>
+      <a class="text-link" href="learn.html#ppd">PPD leagues &amp; remote tournaments ${icon('arrow')}</a>
     </section>
   </div>
   ${association()}
@@ -203,8 +204,9 @@ function contact() {
     </div>
     <div class="updates-panel">
       <h2>Suggest an update</h2>
+      <p>Running a tournament? <a href="events.html#organizers">Post or update your own dates</a>. For directory corrections, include the details below in your group message.</p>
       <ul>
-        <li><strong>Venue</strong> — Name, address and number of steel-tip and soft-tip boards.</li>
+        <li><strong>Venue</strong> — Name, address, board counts, indoor smoking policy, guest rules, food and loaner darts. Include the date you checked.</li>
         <li><strong>Blind draw</strong> — Location, date or usual day, sign-up time, start time and entry fee.</li>
         <li><strong>Photo</strong> — Team or venue name, date, permission to share and photographer credit.</li>
       </ul>

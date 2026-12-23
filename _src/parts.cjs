@@ -12,7 +12,7 @@ function versioned(path) {
   return path+'?v='+createHash('sha256').update(content).digest('hex').slice(0,10);
 }
 const links = {
-  index: 'Home', bars: 'Venues', blinddraws: 'Blind Draws', leagues: 'Leagues',
+  index: 'Home', bars: 'Venues', blinddraws: 'Blind Draws', events: 'Calendar', leagues: 'Leagues', learn: 'New to Darts',
   shops: 'Shops', gallery: 'Gallery', sponsors: 'Sponsors', contact: 'Contact'
 };
 const svg = {
@@ -140,10 +140,13 @@ function shell(key, title, desc, main) {
   ${is404?'':searchData({key,title,desc,url:site+current,site,group,links})}
   <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+  ${key==='bars'?'<link rel="stylesheet" href="vendor/leaflet/leaflet.css">':''}
   <link rel="stylesheet" href="${versioned('style.css')}">
   ${['index','leagues'].includes(key)?'<noscript><style>[data-calendar] { display: none } [data-after-calendar][hidden] { display: block !important }</style></noscript>':''}
-  ${['index','leagues'].includes(key)?`<script src="${versioned('league-calendar.js')}" defer></script>`:''}
+  ${['index','leagues','events','blinddraws'].includes(key)?`<script src="${versioned('league-calendar.js')}" defer></script>`:''}
   <script src="${versioned('site.js')}" defer></script>
+  ${key==='bars'?`<script src="vendor/leaflet/leaflet.js" defer></script><script src="${versioned('venue-map.js')}" defer></script>`:''}
+  ${['index','events','blinddraws'].includes(key)?`<script src="${versioned('events.js')}" defer></script>`:''}
 </head>
 <body class="page-${key}">
 <a class="skip" href="#main">Skip to content</a>

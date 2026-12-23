@@ -4,10 +4,14 @@ const {writeFileSync,readFileSync,existsSync} = require('node:fs');
 process.chdir(resolve(__dirname,'..'));
 const {site,links,shell} = require('./parts.cjs');
 const {home,directory,blindDraws} = require('./play.cjs');
+const {learn}=require('./learn.cjs');
+const {calendarPage}=require('./schedule.cjs');
 const {leagues,sponsorPage,shops,gallery,contact,missing} = require('./community.cjs');
 const {events,filename,calendarFile} = require('./tdls.cjs');
 
 const pages = {
+  events: ['Local Darts Calendar | Sarasota Darts','Check dated blind draws, local tournaments, entry fees, optional pots and league events in the Sarasota area. Organizers can post and update their own dates.',calendarPage],
+  learn: ['New to Darts? A Beginner’s Guide | Sarasota Darts','Try steel-tip or soft-tip darts in Sarasota. Learn 501, Cricket, blind draws and etiquette, follow PDCTV and join PPD remote leagues and tournaments.',learn],
   index: ['Sarasota Darts | Venues, Blind Draws & Leagues','Find steel-tip and soft-tip darts in Sarasota, University Park, Bradenton and Punta Gorda. Compare board counts, blind draws, local leagues and shops.', home],
   bars: ['Dart Venues & Board Counts | Sarasota Darts','Find darts in Sarasota by street, board type or city. See entrances and dart areas, compare steel-tip and soft-tip board counts, call or get directions.',directory],
   blinddraws: ['Friday & Saturday Blind Draws | Sarasota Darts','Where to join a blind draw at 8-Ball Lounge, American Legion Post 266, Ice House Pub, Fanatics and Last Call. Check sign-up times, fees and hosts.',blindDraws],
