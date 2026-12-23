@@ -101,11 +101,13 @@ function leagues() {
       ${img('blind-draws/fanaticssofttip.png','Local players at the electronic boards at Fanatics')}
       <p class="frequency">Nights vary · Soft tip</p>
       <h2>Soft-tip leagues</h2>
-      <p>Prefer electronic scoring? Ask in the group about team openings. Check with the host venue for league nights and fees.</p>
+      <p>Ask in the group about team openings and check with the venue for league nights and fees. You can join a PPD league before you have an average.</p>
       ${groupLink('Ask about soft tip','text-link')}
       <a class="text-link" href="bars.html?type=soft">Soft-tip venues ${icon('arrow')}</a>
       <a class="text-link" href="blinddraws.html?type=soft">Soft-tip draws ${icon('arrow')}</a>
+      <a class="text-link" href="learn.html#granboard">Practice at home with GranBoard</a>
       <a class="text-link" href="learn.html#ppd">PPD leagues &amp; remote tournaments ${icon('arrow')}</a>
+      <a class="text-link" href="learn.html#ppd-stats">PPD ratings &amp; handicaps</a>
     </section>
   </div>
   ${association()}

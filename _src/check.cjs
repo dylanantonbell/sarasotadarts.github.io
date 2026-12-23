@@ -232,6 +232,13 @@ function checkPublicCalendar(){
   assert.equal(draw.location.name,places.find(p=>p.id===data.venue).name);
   assert.equal(draw.start,'2027-03-14T20:00:00-04:00');
   assert.equal(draw.fee,'Entry $10 per person');
+  assert.equal(draw.signup,'Sign-up 7:30 PM');
+  assert.deepEqual(draw.summary,[['Sign-up','7:30 PM'],['Start','8 PM'],['Entry','$10 per person']]);
+  assert.deepEqual(make({time:'21:15',signup:'',fee:'0'}).summary,[['Start','9:15 PM'],['Entry','Free']]);
+  assert.deepEqual(make({signup:'18:30',fee:'12.50',unit:'per team'}).summary,[['Sign-up','6:30 PM'],['Start','8 PM'],['Entry','$12.50 per team']]);
+  assert.equal(make({signup:''}).signup,'');
+  assert.ok(make({pots:[{kind:'Added money'}]}).facts.includes('Added money · Amount not listed'));
+  assert.ok(make({pots:[{kind:'Added money',deal:'Bar adds $5 per player'}]}).facts.includes('Added money · Bar adds $5 per player'));
   assert.deepEqual(draw.facts.slice(0,4),['Sign-up 7:30 PM',draw.fee,'Super Shoot · $250 pot · $2 per ticket · 3 for $5','High out · $1 buy-in']);
   assert.ok(!draw.facts.includes('Ask the venue'));
   assert.ok(schedule.dateText(draw.start,true).includes('2027'));
@@ -252,6 +259,12 @@ function checkPublicCalendar(){
   assert.deepEqual(schedule.filter(mix,'2027-03-14','calendar'),[draw,last,next]);
   assert.deepEqual(schedule.filter(mix,'2027-03-14','draws','steel'),[draw]);
   assert.deepEqual(schedule.filter(mix,'2027-03-14','draws','soft'),[last]);
+  const both=make({date:'2027-03-22',board:'Both'});
+  const dates=[cancelled,last,next,both,make({date:'2027-03-23'})];
+  assert.deepEqual(schedule.venueDates(dates,'8-ball','steel'),[cancelled,both]);
+  assert.deepEqual(schedule.venueDates(dates,'8-ball','soft'),[last]);
+  assert.deepEqual(schedule.venueDates(dates,'post-266','soft'),[]);
+  assert.deepEqual(schedule.venueDates([cancelled],'8-ball','steel'),[cancelled]);
   const ics=schedule.calendar(draw,calendar);
   assert.ok(ics.includes('DTSTART:20270315T000000Z'));
   assert.ok(ics.split('\r\n').every(s=>Buffer.byteLength(s)<=75));
@@ -335,6 +348,9 @@ function checkInteractions(){
     const attrs=directory.split(`<article id="${venue.id}"`)[1].split('>')[0];
     const row=Object.fromEntries(Array.from(attrs.matchAll(/data-([a-z]+)="([^"]*)"/g),m=>[m[1],m[2]]));
     assert.equal(row.draw,venue.draw?.type||'');
+    for(const name of ['Tammie Church','Tammy Church','Mark Adams']){
+      assert.equal(match(name,'all',false)(row),venue.id===(name==='Mark Adams'?'8-ball':'post-266'),name);
+    }
     assert.ok(match(venue.name,'all',false)(row),venue.name);
     assert.equal(match('blind draws','all',false)(row),!!venue.draw,venue.name);
     for(const word of ['smoke-free','no smoking','nonsmoking','non-smoking']){

@@ -64,6 +64,10 @@ GitHub Pages reads the organizer service’s public events and combines them wit
 
 The homepage covers today through the next six dates in Sarasota time, with up to four listings and a link to the rest. Events stay up through the end of their local date. A cancellation remains visible until then. Typical draw nights are reference information only. The site never infers a confirmed date from a recurring schedule.
 
+On Blind Draws, each usual-night card links to the next host listing for that venue and board type. The listing supplies its own sign-up time, start and entry fee. Earlier cancellations stay visible. With no matching listing, the card shows its usual schedule. The venue directory also accepts host names in search.
+
+When revising the beginner’s guide, check the [BullShooter rating rules](https://www.bullshooterlive.com/ranking-and-skill-rating-rules/), [PPD league rules](https://www.dartstoc.com/RWDTOC/RemoteLeagueRules.aspx) and [DRT rules](https://www.dartstoc.com/RWDTOC/DRTRules.aspx) separately. A board rating, a league handicap, tournament caps and All-Star points serve different purposes.
+
 ### League announcements
 
 The [TDLS](https://tv.dartconnect.com/league/TuesDLS) and [MDLS](https://tv.dartconnect.com/league/MDLS) buttons open the leagues’ current public DartConnect channels on demand. The links work across seasons. Look for **Season Schedule** once the league publishes it. An empty channel between seasons is normal. The Fall 2026 direct links and standings snapshot are in the archive. No league credentials belong in the repository.

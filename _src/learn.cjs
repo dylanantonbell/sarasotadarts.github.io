@@ -42,6 +42,7 @@ function learn(){
       <h3>Soft tip</h3>
       <p>Plastic tips fit the holes in an electronic board. The machine keeps score. Bring spare tips and ask how much each game costs before you start.</p>
       <a href="bars.html?type=soft" class="text-link">Find soft-tip boards ${icon('arrow')}</a>
+      <a href="#granboard" class="text-link">Play at home with GranBoard</a>
     </article>
   </div>
   <section id="first-night" class="lessons">
@@ -63,20 +64,52 @@ function learn(){
     <details><summary>A quick practice game</summary><p>Start on 1. Each time you hit your target, move to the next number. Work up to 20, then finish on the bull. Count your turns and try to beat your total next time.</p></details>
     <details><summary>Setting up a steel-tip board at home</summary><p>Hang the board with 20 at the top and the center of the bull 5 ft 8 in above the floor. Find the spot on the floor directly below the front of the board. Measure 7 ft 9¼ in straight out from there to mark your throw line.</p></details>
   </section>
-  <section id="resources" class="lessons">
-    <div class="section-heading"><h2>Watch or play online</h2></div>
+  <section id="granboard" class="lessons">
+    <div class="section-heading"><h2>From home to league night</h2></div>
     <div class="learn-pair">
-      <article><p class="frequency">Steel tip</p><h3>Follow the pros</h3>
-        <p>Follow Luke Littler and the rest of the Professional Darts Corporation tour. Check PDCTV for highlights and live matches. Some coverage requires a subscription or depends on your location.</p>
-        <a href="https://www.pdc.tv/" class="text-link">PDC scores &amp; news ${icon('out')}</a>
-        <a href="https://www.pdc.tv/live" class="text-link">Watch PDCTV ${icon('out')}</a>
+      <article><p class="frequency">At home</p><h3>Play on a GranBoard</h3>
+        <p>Practice soft tip at home on a GranBoard. Connect it to the <strong>GranDarts</strong> app on your phone or tablet via Bluetooth. A free GRAN account tracks your stats and match history. Play solo, take turns with a friend or challenge someone online.</p>
+        <a href="https://www.gran-darts.com/grandartsapp/app" class="text-link">Get GranDarts ${icon('out')}</a>
+        <a href="https://www.gran-darts.com/granboard/compare" class="text-link">Compare boards ${icon('out')}</a>
+        <h3>Try a free tournament</h3>
+        <p>On <a href="https://tournament.gran-darts.com/search">GranTournament</a>, filter by <strong>Board Type</strong>. Pick 155 for the 15.5-inch GranBoard dash or 3s, or 132 for the 13.2-inch GranBoard 132. Look for a public event marked <strong>Free</strong> and check the start time and rating limits.</p>
       </article>
-      <article id="ppd"><p class="frequency">Soft tip</p><h3>Partners Promoting Darts</h3>
-        <p><a href="https://www.dartstoc.com/">PPD</a> offers remote leagues and Daily Remote Tournaments (DRTs). Ask the venue whether its BullShooter board is eligible for your event. Check the player guide before registering.</p>
+      <article id="ppd"><p class="frequency">At a venue</p><h3>Join a BullShooter league</h3>
+        <p>Ask a <a href="bars.html?type=soft">local venue</a> if a team needs a substitute. Find out which BullShooter boards you can use for <a href="https://www.dartstoc.com/">Partners Promoting Darts (PPD)</a>. In remote leagues and Daily Remote Tournaments (DRTs), you can play opponents at other venues.</p>
         <a href="https://www.dartstoc.com/RWDTOC/LeagueSignupGrid.aspx" class="text-link">League sign-up ${icon('out')}</a>
         <a href="https://www.dartstoc.com/RWDTOC/DRTNewPlayerGuide.aspx" class="text-link">DRT guide ${icon('out')}</a>
         <a href="https://www.dartstoc.com/RWDTOC/drts.aspx" class="text-link">DRT calendar ${icon('out')}</a>
+        <h3>What counts toward bigger events?</h3>
+        <p>PPD remote league matches and DRTs earn All-Star ranking points. Home games on GranBoard don’t count. <a href="https://www.dartstoc.com/RWDTOC/Nationals.aspx">PPD Nationals</a> and <a href="https://www.dartstoc.com/RWDTOC/allstar.aspx">All-Star Triples</a> each have their own match or game requirements. <a href="https://www.dartstoc.com/RWDTOC/PlayerEligibilitySearch.aspx">Check your eligibility</a> before entering.</p>
       </article>
+    </div>
+    <details open><summary>A 21-dart Cricket warm-up at home</summary><p>Throw three darts at 20, then three at 19. Work down to 15 and finish with three at the bull. Count one point for each dart that hits its intended target. Try to beat your score out of 21 next time.</p></details>
+  </section>
+  <section id="ppd-stats" class="lessons">
+    <div class="section-heading"><h2>Your first PPD league</h2></div>
+    <p>You can <a href="https://www.dartstoc.com/PPDPlayer/RegisterNewPlayer.aspx">create a PPD account</a> and join a league before you have an average. Choose <strong>New Player</strong> if you’re starting fresh. If you’ve played for a PPD vendor, look up your existing stats first.</p>
+    <details open><summary>What are the 10 BullShooter games for?</summary>
+      <p><a href="https://www.bullshooterlive.com/ranking-and-skill-rating-rules/">BullShooter Live</a> calculates a skill rating after <strong>10 qualifying games</strong>. Sign in at the board and look for ranked games such as Cricket 200. Share those stats with your captain to help estimate your starting level. PPD keeps its own averages.</p>
+    </details>
+    <details><summary>How does my league handicap change?</summary>
+      <p>A handicap can give one side a head start in points or marks. At sign-up your captain uses PPD’s <strong>Best-Known</strong> stats if available. Otherwise, use the new-player minimum or a higher estimate if you already throw above it.</p>
+      <p>In a handicapped PPD remote league, your roster stats apply for the first three weeks. If you’re off the roster, your Best-Known stats apply when available. From <strong>week four</strong>, your results in that league determine your handicap. See the <a href="https://www.dartstoc.com/RWDTOC/RemoteLeagueRules.aspx">PPD league rules</a>.</p>
+    </details>
+    <details><summary>How do I get a Cricket average for tournaments?</summary>
+      <p>Play <strong>four qualifying matches in the same league</strong>, with at least three qualifying Cricket games in each match. Another way to establish your marks per round (MPR) is to throw <strong>120 Cricket darts</strong> in no-cap DRTs. See <a href="https://www.dartstoc.com/RWDTOC/LeagueCommonQuestions.aspx">PPD’s new-player questions</a>.</p>
+    </details>
+    <details><summary>Can I play a DRT without a rating?</summary>
+      <p>Yes. Start with a no-cap DRT. You’ll need a BullShooter account and a PPD account. Add your BullShooter player code to your PPD profile and review the <a href="https://www.dartstoc.com/RWDTOC/DRTRules.aspx">DRT registration requirements</a> before entering.</p>
+      <p>A cap limits how high a player’s or team’s rating can be. Capped DRTs use your Best-Known Cricket MPR, the highest of your qualifying PPD averages. An average converted from ’01 games won’t qualify.</p>
+    </details>
+  </section>
+  <section id="resources" class="host-info">
+    <div><p class="frequency">Steel tip</p><h2>Follow the pros</h2>
+      <p>Follow Luke Littler and the rest of the Professional Darts Corporation tour. Check PDCTV for highlights and live matches. Some coverage requires a subscription or depends on your location.</p>
+    </div>
+    <div class="host-links">
+      <a href="https://www.pdc.tv/" class="text-link">PDC scores &amp; news ${icon('out')}</a>
+      <a href="https://www.pdc.tv/live" class="text-link">Watch PDCTV ${icon('out')}</a>
     </div>
   </section>
 </div>

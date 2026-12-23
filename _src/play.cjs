@@ -90,7 +90,7 @@ ${sponsorStrip()}
     ${img('venues/ice-house-players.webp','Players at the steel-tip boards at Ice House Pub')}
     ${img('blind-draws/fanaticssofttip.png','Soft-tip darts at Fanatics in Bradenton')}
   </div>
-  <div><h2>New to darts?</h2><p>Pick a board, learn 501 and Cricket, or find out what to expect at your first blind draw.</p>
+  <div><h2>New to darts?</h2><p>Learn 501 and Cricket, <a href="learn.html#granboard">practice at home with GranBoard</a> or find out what to expect at your first blind draw.</p>
   <a class="text-link" href="learn.html">Start with the beginner’s guide ${icon('arrow')}</a></div>
 </section>
 <section class="wrap block around" aria-labelledby="community-heading">
@@ -124,6 +124,7 @@ function venueRow(p) {
   if(['post-30','rendezvous','fanatics'].includes(p.id))search.push('smoking');
   const drawLabel=p.draw && `${p.draw.frequency.includes('Friday')?'Friday':'Saturday'} ${p.draw.type}-tip draw`;
   if(p.draw)search.push('blind draws',p.draw.frequency,p.draw.detail);
+  if(p.draw?.detail.includes('Tammie Church'))search.push('Tammy Church');
   return `<article id="${p.id}" class="venue-row" data-point="${pins[p.id].join(',')}" data-types="${tags.join(' ')}" data-steel="${p.steel||0}" data-soft="${p.soft||0}" data-city="${p.city}" data-draw="${p.draw?.type||''}" data-search="${esc(search.filter(Boolean).join(' '))}">
     <div class="venue-info">
       ${venueImage(p)}
@@ -146,7 +147,7 @@ function directory() {
   return `${intro('Where to play','Search by city or board type, explore the map or open a photo to see the room before you go.', 'Venue directory',playerGuide())}
 <div class="wrap directory block">
   <form class="directory-tools" role="search" aria-label="Filter venues" hidden>
-    <div class="search-input">${icon('search')}<input type="search" aria-label="Search by venue, street, city or ZIP" name="q" placeholder="Venue, street, city or ZIP" autocomplete="off"></div>
+    <div class="search-input">${icon('search')}<input type="search" aria-label="Search by venue, host, street, city or ZIP" name="q" placeholder="Venue, host, city or ZIP" autocomplete="off"></div>
     <select name="city" aria-label="Filter by city"><option value="">All cities</option>${cities.map(c=>`<option>${c}</option>`).join('')}</select>
     ${filterButtons([['all','All boards'],['steel','Steel tip'],['soft','Soft tip'],['both','Both']],'Board type')}
     <label class="check-draw"><input type="checkbox" name="draw">Blind draws only</label>
@@ -183,6 +184,7 @@ function eventCard(p) {
       <p class="frequency">${esc(d.frequency)}</p>
       <h2>${esc(p.name)}</h2>
       <p class="event-place">${icon('pin')}<a class="address" href="bars.html#${p.id}">${esc(address(p))}</a></p>
+      <div class="draw-dates" hidden></div>
       <dl class="facts">
         ${d.signup ? `<div><dt>Sign-up</dt><dd>${d.signup}</dd></div>` : ''}
         <div><dt>Start</dt><dd>${d.time || 'Call to confirm'}</dd></div>
@@ -201,7 +203,7 @@ function blindDraws() {
   return `${intro('Blind draws','No partner needed. Sign up on your own and the organizer draws partners at random. All times are local.', 'Friday & Saturday darts',playerGuide())}
 <div class="wrap block events">
   <div class="draw-tools">
-    <div class="schedule-note">${icon('calendar')}<span>Dates can change. <a href="${group}">Check this week’s group posts</a> or call the venue.</span></div>
+    <div class="schedule-note">${icon('calendar')}<span>Check the draw calendar first. If a date is missing, <a href="${group}">ask in the group</a> or call the venue.</span></div>
     <div class="event-filters" hidden>${filterButtons([['all','All draws'],['steel','Steel tip'],['soft','Soft tip']],'Filter blind draws')}</div>
   </div>
   <div class="section-heading"><h2>Draw calendar</h2><a href="events.html#organizers" class="text-link">Post an event</a></div>
