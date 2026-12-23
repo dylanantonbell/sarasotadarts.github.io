@@ -33,6 +33,7 @@ function calendarPage(){
         <h2>Post or update an event</h2>
         <p>Send a private Facebook message to a <a href="${group}">Sarasota Darts group</a> admin with your name and venue. Ask for an organizer link once. Save that link on your phone.</p>
         <p>Already have your link? Open it to post a date, update pots, copy an event to another night or cancel. Share only the public calendar listing with players.</p>
+        <a class="text-link" href="docs/sarasota-darts-host-guide.pdf" download>${icon('download')}Save the one-page host guide (PDF)</a>
       </div>
       <div class="host-links">
         <a class="btn dark" href="${esc(portal)}">Organizer access ${icon('out')}</a>

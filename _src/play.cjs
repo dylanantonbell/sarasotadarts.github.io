@@ -200,13 +200,13 @@ function eventCard(p) {
 function blindDraws() {
   return `${intro('Blind draws','No partner needed. Sign up on your own and the organizer draws partners at random. All times are local.', 'Friday & Saturday darts',playerGuide())}
 <div class="wrap block events">
-  <div class="section-heading"><h2>Draw calendar</h2><a href="events.html#organizers" class="text-link">Post an event</a></div>
-  ${feed('draws')}
-  <div class="section-heading"><h2>Usual draw nights</h2><a class="text-link" href="events.html">Full calendar ${icon('arrow')}</a></div>
   <div class="draw-tools">
     <div class="schedule-note">${icon('calendar')}<span>Dates can change. <a href="${group}">Check this week’s group posts</a> or call the venue.</span></div>
     <div class="event-filters" hidden>${filterButtons([['all','All draws'],['steel','Steel tip'],['soft','Soft tip']],'Filter blind draws')}</div>
   </div>
+  <div class="section-heading"><h2>Draw calendar</h2><a href="events.html#organizers" class="text-link">Post an event</a></div>
+  ${feed('draws')}
+  <div class="section-heading"><h2>Usual draw nights</h2><a class="text-link" href="events.html">Full calendar ${icon('arrow')}</a></div>
   <div class="event-list">
     ${draws.map(eventCard).join('\n    ')}
   </div>

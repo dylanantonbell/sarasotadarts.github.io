@@ -136,7 +136,7 @@ for(const page of ['bars.html','blinddraws.html']){
 }
 assert.equal(playerGuide([...places,{id:'new-venue'}]),'','Do not advertise an outdated guide');
 if(!guide)console.warn('Player guide link is hidden until the PDF is refreshed to match the venue data.');
-for(const file of ['docs/sarasota-darts-venue-sign.pdf',...(guide?['docs/sarasota-darts-player-guide.pdf']:[])]){
+for(const file of ['docs/sarasota-darts-host-guide.pdf','docs/sarasota-darts-venue-sign.pdf',...(guide?['docs/sarasota-darts-player-guide.pdf']:[])]){
   assert.equal(readFileSync(file).toString('ascii',0,5),'%PDF-');
 }
 for(const p of [...places,...stores]){

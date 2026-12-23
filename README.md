@@ -52,6 +52,8 @@ The checker verifies page generation, JavaScript syntax, local files and fragmen
 
 ### Posting a blind draw or tournament
 
+The [one-page host guide](docs/sarasota-darts-host-guide.pdf) is safe to share with organizers. It contains no private links.
+
 1. Ask the organizer to send their public name and venue to a [Facebook group](https://www.facebook.com/groups/1084653745684918/) admin privately. There is no automatic approval email.
 2. The owner opens [Organizer access](https://sarasota-darts-events.immenselarch16.chatgpt.site/admin) on a phone or computer, signs in with the owner’s ChatGPT account, and selects the host’s venues. Allow a custom address only for a host who needs it.
 3. Choose **Create private link**, copy it immediately and send it to that host privately. Anyone who has it can edit that organizer’s events. **Replace link** invalidates an old link and preserves dates. **Revoke access** disables posting and hides that host’s listings.
